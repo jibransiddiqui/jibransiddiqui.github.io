@@ -1,0 +1,1794 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jibran Siddiqui | UI/UX and Graphic Designer</title>
+  <meta name="description" content="Jibran Siddiqui is a UI/UX and graphic designer in Waterdown, Ontario, with over a decade of experience in interfaces, logos and brand identity.">
+  <meta name="theme-color" content="#0E1020">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%232B4BFF'/%3E%3C/svg%3E">
+
+  <!-- Social sharing preview.
+       Once the site is hosted, change og:image to the full URL,
+       e.g. https://yourdomain.com/images/mockui.png -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jibran Siddiqui | UI/UX and Graphic Designer">
+  <meta property="og:description" content="I create interfaces that work effortlessly. UI/UX design, dashboards, logos and brand identities.">
+  <meta property="og:image" content="images/mockui.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Styles and fonts -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+
+  <style>
+    /* =========================================================
+       TOKENS — change colours and fonts here
+       ========================================================= */
+    :root {
+      --ink: #0E1020;           /* main text colour */
+      --border: #9899a0;        /* strong borders: chips, buttons, dividers */
+      --card-border: #DADDE5;   /* project card outlines and the lines inside them */
+      --card-media: #EFEFEF;    /* default background behind project logos */
+      --bg: #ECEFF6;
+      --white: #FFFFFF;
+      --accent: #2B4BFF;
+      --accent-hover: #1F3BD6;
+      --accent-soft: #B9C5FF;
+      --body: #3A3F52;
+      --muted: #555B70;
+      --dim: #A3A8B8;
+      --line: #CBD0DE;
+      --line-dark: #2A2E45;
+      --font-display: 'Bricolage Grotesque', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+
+    /* =========================================================
+       BASE
+       ========================================================= */
+    body {
+      margin: 0;
+    }
+
+    .site {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      min-width: 0;
+    }
+
+    a,
+    a:hover {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+      box-sizing: border-box;
+    }
+
+    .section {
+      padding-top: 96px;
+      padding-bottom: 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+
+    .accent {
+      color: var(--accent);
+    }
+
+    .accent-soft {
+      color: var(--accent-soft);
+    }
+
+
+    /* --- Section headings --- */
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(36px, 5.5vw, 72px);
+      line-height: 1;
+      letter-spacing: -0.035em;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px 32px;
+    }
+
+    .section-note {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+
+    /* --- Small uppercase mono labels --- */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 32px;
+      font-size: 15px;
+    }
+
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+
+    /* --- Images --- */
+    img.contain {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    img.cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+
+    /* =========================================================
+       NAV
+       ========================================================= */
+    .site-nav {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .site-nav .container {
+      max-width: 1200px;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      background: var(--accent);
+    }
+
+    .navbar-nav .nav-link {
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 500;
+      padding: 12px 0;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link:focus {
+      color: var(--accent);
+    }
+
+    .navbar-toggler {
+      border-color: var(--border);
+      border-radius: 2px;
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+
+    /* =========================================================
+       BUTTONS
+       ========================================================= */
+    .btn-site {
+      --bs-btn-border-radius: 2px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    /* Solid blue button */
+    .btn-accent {
+      --bs-btn-bg: var(--accent);
+      --bs-btn-border-color: var(--accent);
+      --bs-btn-color: #fff;
+      --bs-btn-hover-bg: var(--accent-hover);
+      --bs-btn-hover-border-color: var(--accent-hover);
+      --bs-btn-hover-color: #fff;
+      --bs-btn-active-bg: var(--accent-hover);
+      --bs-btn-active-border-color: var(--accent-hover);
+      --bs-btn-active-color: #fff;
+    }
+
+    /* Outlined dark button */
+    .btn-ink {
+      --bs-btn-bg: transparent;
+      --bs-btn-border-color: var(--border);
+      --bs-btn-color: var(--ink);
+      --bs-btn-hover-bg: var(--ink);
+      --bs-btn-hover-border-color: var(--ink);
+      --bs-btn-hover-color: #fff;
+      --bs-btn-active-bg: var(--ink);
+      --bs-btn-active-border-color: var(--ink);
+      --bs-btn-active-color: #fff;
+    }
+
+
+    /* =========================================================
+       HERO
+       ========================================================= */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .hero-mock {
+      position: absolute;
+      right: -26%;
+      bottom: -20%;
+      width: min(105%, 1450px);
+      height: auto;
+      z-index: -1;
+      pointer-events: none;
+      display: block;
+    }
+
+    @media (max-width: 820px) {
+      .hero-mock {
+        display: none;
+      }
+    }
+
+    .hero-inner {
+      position: relative;
+      padding-top: 64px;
+      padding-bottom: 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(48px, 9.5vw, 136px);
+      line-height: 0.95;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+      text-shadow:
+        0 2px 14px rgba(14, 16, 32, 0.28),
+        0 1px 2px rgba(14, 16, 32, 0.2);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .hero-lede {
+      max-width: 520px;
+      color: var(--body);
+      font-size: 20px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+
+    /* =========================================================
+       SKILL BAND
+       ========================================================= */
+    .band {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .band-inner {
+      padding-top: 20px;
+      padding-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 28px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .band-sep {
+      color: var(--accent-soft);
+    }
+
+
+    /* =========================================================
+       UI/UX CASE STUDIES
+       Each project is an <article class="panel case">:
+       a large hero image, the text + meta row, then a gallery.
+       ========================================================= */
+    .ui-section {
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Hero is cropped to a fixed height so the card stays compact. */
+    .case-hero {
+      height: 440px;
+      background: var(--white);
+      border-bottom: 1px solid var(--card-border);
+      overflow: hidden;
+    }
+
+    .case-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* Gallery: one row of three shots; the narrow third one is for phone screens.
+       The 1px gap shows the border colour through as divider lines. */
+    .case-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.5fr;
+      grid-template-rows: 260px;
+      gap: 1px;
+      background: var(--card-border);
+      border-top: 1px solid var(--card-border);
+    }
+
+    .case-shot {
+      min-width: 0;
+      overflow: hidden;
+      background: #0E121A;      /* matches the Dataly UI background */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .case-shot.tall {
+      padding: 16px;
+      box-sizing: border-box;
+    }
+
+    .case-shot img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+      transform: translateZ(0) scale(1);
+    }
+
+    .case-shot:hover img {
+      transform: translateZ(0) scale(1.05);
+    }
+
+    @media (max-width: 767.98px) {
+      .case-hero {
+        height: 280px;
+      }
+
+      .case-gallery {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+
+      .case-shot {
+        height: 240px;
+      }
+
+      .case-shot.tall {
+        height: 380px;
+      }
+    }
+
+    /* Smaller UI/UX project cards (grid below the featured case study) */
+    .ui-card .tile-media {
+      height: 300px;
+      background: #111418;
+    }
+
+    .ui-card .tile-media img {
+      object-position: top center;
+    }
+
+
+    /* =========================================================
+       PROJECT CARDS
+       ========================================================= */
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+
+    /* --- Featured (wide) cards --- */
+
+    /* The 1px gap shows the dark background through as a divider,
+       whether the panes sit side by side or stack. */
+    .feature-media {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1px;
+      background: var(--card-border);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .feature-pane {
+      min-width: 0;
+      height: 380px;
+      background: var(--card-media);
+      box-sizing: border-box;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;   /* keeps the hover zoom inside the pane */
+    }
+
+    .pane-narrow {
+      flex: 1 1 300px;
+    }
+
+
+    .feature-body {
+      padding: 32px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 48px;
+      align-items: flex-start;
+    }
+
+    .feature-text {
+      flex: 1 1 320px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .feature-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(30px, 3.6vw, 44px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .feature-desc {
+      max-width: 560px;
+      color: var(--body);
+      font-size: 17px;
+    }
+
+    @media (max-width: 575.98px) {
+      .feature-body {
+        padding: 24px;
+      }
+    }
+
+
+    /* --- Grid tiles --- */
+    .tile {
+      flex: 1 1 100%;
+      min-width: 0;
+    }
+
+    .tile-media {
+      height: 240px;
+      background: var(--card-media);
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+
+    .tile-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .tile-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 28px;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+    }
+
+
+    .tile .meta {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+
+    /* --- Logo hover zoom (all project cards) --- */
+    /* A slow ease-out that glides into place instead of stopping abruptly.
+       will-change + backface-visibility keep the image on the GPU so it
+       doesn't jitter or blur-shift while scaling. */
+    .tile-media img,
+    .feature-pane img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+      transform: translateZ(0) scale(1);
+    }
+
+    .panel:hover .tile-media img,
+    .panel:hover .feature-pane img {
+      transform: translateZ(0) scale(1.1);
+    }
+
+
+    /* --- Companies I've worked with --- */
+    .client-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--card-border);       /* shows through the gap as divider lines */
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .client {
+      background: var(--white);
+      min-height: 130px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: center;
+    }
+
+    /* Logos sit in greyscale and come into full colour on hover */
+    .client img {
+      max-width: 100%;
+      max-height: 40px;
+      width: auto;
+      height: auto;
+      filter: grayscale(1);
+      opacity: 0.7;
+      transition: filter 0.4s ease, opacity 0.4s ease;
+    }
+
+    .client:hover img,
+    .client:focus-visible img {
+      filter: none;
+      opacity: 1;
+    }
+
+    a.client:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -4px;
+    }
+
+    .client-role {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    @media (max-width: 767.98px) {
+      .client-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+
+    /* --- Companies section wrapper and heading --- */
+    .archive {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-top: 24px;
+    }
+
+    .archive-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(26px, 3.4vw, 40px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+
+
+
+
+
+    /* =========================================================
+       EXPERIENCE
+       ========================================================= */
+    .experience {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .jobs {
+      display: flex;
+      flex-direction: column;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .job {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 48px;
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .job:first-child {
+      border-top-color: var(--border);
+    }
+
+    .job-dates {
+      flex: 0 0 200px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .job-body {
+      flex: 1 1 360px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .job-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 28px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .job-org {
+      font-weight: 500;
+    }
+
+    .job-desc {
+      max-width: 680px;
+      color: var(--body);
+      font-size: 16px;
+    }
+
+
+    /* =========================================================
+       ABOUT
+       ========================================================= */
+    .about-inner {
+      padding-top: 96px;
+      padding-bottom: 96px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px 64px;
+    }
+
+    .portrait {
+      flex: 1 1 260px;
+      max-width: 360px;
+      min-width: 0;
+      aspect-ratio: 4 / 5;
+      background: #D9E0FF;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    .portrait img {
+      object-position: 50% 30%;
+    }
+
+    .about-text {
+      flex: 2 1 420px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .about-text p {
+      max-width: 620px;
+      color: var(--body);
+      font-size: 19px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .chip {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+    }
+
+
+    /* =========================================================
+       CONTACT + FOOTER
+       ========================================================= */
+    .contact {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .contact-inner {
+      padding-top: 112px;
+      padding-bottom: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .contact-title {
+      max-width: 960px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(40px, 8vw, 112px);
+      line-height: 0.97;
+      letter-spacing: -0.04em;
+      text-wrap: balance;
+    }
+
+    .contact-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .contact-email {
+      font-family: var(--font-mono);
+      font-size: clamp(18px, 3vw, 28px);
+      color: var(--accent-soft);
+      overflow-wrap: anywhere;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 6px;
+    }
+
+    .contact-email:hover {
+      color: #fff;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 40px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--dim);
+    }
+
+    .contact-links a {
+      color: var(--accent-soft);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
+    .contact-links a:hover {
+      color: #fff;
+    }
+
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line-dark);
+      font-size: 14px;
+      color: var(--dim);
+    }
+
+    .footer a {
+      display: inline-flex;
+      align-items: center;
+      height: 44px;
+      color: var(--bg);
+    }
+
+
+    /* =========================================================
+       IMAGE VIEWER (click a project image to see it full size)
+       ========================================================= */
+    .zoomable {
+      cursor: zoom-in;
+    }
+
+    .zoomable:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -4px;
+    }
+
+    .viewer .modal-content {
+      background: transparent;
+      border: 0;
+    }
+
+    .viewer .modal-body {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .viewer-img {
+      max-width: 100%;
+      max-height: 85vh;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      background: #0E121A;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .viewer-caption {
+      max-width: 800px;
+      color: #D7DAE3;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .viewer-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .viewer-close svg {
+      display: block;
+    }
+
+    .viewer-close:hover,
+    .viewer-close:focus-visible {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .modal-backdrop.show {
+      opacity: 0.85;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="top" class="site">
+
+    <!-- =====================================================
+         NAV
+         ===================================================== -->
+    <nav class="navbar navbar-expand-md py-2 site-nav">
+      <div class="container">
+        <a class="navbar-brand p-0 brand" href="#top">
+          <span class="brand-mark"></span>
+          Jibran Siddiqui
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#site-nav"
+                aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-md-end" id="site-nav">
+          <ul class="navbar-nav gap-md-4">
+            <li class="nav-item"><a class="nav-link" href="#ui-ux">UI/UX</a></li>
+            <li class="nav-item"><a class="nav-link" href="#work">Logos</a></li>
+            <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
+    <header class="hero">
+      <img class="hero-mock"
+           src="images/mockui.png" width="1600" height="1029"
+           alt="Isometric illustration of stacked interface screens with charts, tables and a dark sidebar">
+
+      <div class="wrap hero-inner">
+        <div class="hero-eyebrow">UI / UX and graphic designer · Waterdown, Ontario</div>
+
+        <h1 class="hero-title">I create interfaces that work <span class="accent">effortlessly.</span></h1>
+
+        <div class="hero-copy">
+          <p class="hero-lede">
+            Hi! I'm Jibran Siddiqui, a designer with over a decade's worth of experience. I turn client needs
+            into clear layouts, from wireframes and mockups to live demos and the brand assets around them.
+            I also design logos, icons and marketing material.
+          </p>
+
+          <div class="btn-row">
+            <a class="btn btn-lg px-4 btn-site btn-accent" href="#ui-ux">See selected work</a>
+            <a class="btn btn-lg px-4 btn-site btn-ink" href="#contact">Get in touch</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+
+    <!-- =====================================================
+         SKILL BAND
+         ===================================================== -->
+    <div class="band">
+      <div class="wrap band-inner">
+        <span>Logos and wordmarks</span>
+        <span class="band-sep" aria-hidden="true">/</span>
+        <span>Brand identity</span>
+        <span class="band-sep" aria-hidden="true">/</span>
+        <span>Wireframes</span>
+        <span class="band-sep" aria-hidden="true">/</span>
+        <span>Mockups</span>
+        <span class="band-sep" aria-hidden="true">/</span>
+        <span>Live demos</span>
+        <span class="band-sep" aria-hidden="true">/</span>
+        <span>Marketing video</span>
+      </div>
+    </div>
+
+
+    <main>
+
+      <!-- =====================================================
+           UI/UX DESIGN
+           To add a future project, copy the whole
+           <article class="panel case"> ... </article> block
+           below and paste it under the Dataly one.
+           ===================================================== -->
+      <section id="ui-ux" class="ui-section">
+        <div class="wrap section">
+
+          <div class="section-head">
+            <h2 class="section-title">UI/UX Design</h2>
+            <div class="section-note">Interfaces, dashboards and product concepts</div>
+          </div>
+
+
+          <!-- ---------- Case study: Dataly ---------- -->
+          <article class="panel case">
+            <div class="case-hero">
+              <img src="images/dataly/dataly-angled.jpg" width="2400" height="1808"
+                   loading="lazy" decoding="async"
+                   alt="Angled close-up of the Dataly finance dashboard on desktop and mobile screens over a bright green background, showing sparkline cards, a rates bar chart with data table, and an investment curve">
+            </div>
+
+            <div class="feature-body">
+              <div class="feature-text">
+                <div class="eyebrow">Case study · UI/UX · Concept proposal</div>
+                <h3 class="feature-title">Dataly</h3>
+                <p class="feature-desc">
+                  A dashboard proposal exploring how to present large-scale financial data so it reads
+                  at a glance. Quarterly and annual figures sit above sparkline trends, a rates bar chart
+                  is paired with its data table, and an investment curve compares incoming and outgoing
+                  money. The layout adapts from a desktop sidebar to a compact mobile view.
+                </p>
+              </div>
+
+              <div class="meta">
+                <div>
+                  <div class="meta-label">Deliverable</div>
+                  <div>Dashboard UI, desktop and mobile</div>
+                </div>
+                <div>
+                  <div class="meta-label">Type</div>
+                  <div>Project proposal</div>
+                </div>
+                <div>
+                  <div class="meta-label">Focus</div>
+                  <div>Financial data visualization</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="case-gallery">
+              <div class="case-shot">
+                <img class="cover" src="images/dataly/dataly-desktop.jpg" width="1600" height="1080"
+                     loading="lazy" decoding="async"
+                     alt="Dataly desktop dashboard: sidebar navigation, Quarter and Annual sparkline cards, a Rates chart and table, and an Investment Curve comparing incoming and outgoing">
+              </div>
+              <div class="case-shot" style="padding: 16px; box-sizing: border-box">
+                <img class="contain" src="images/dataly/dataly-mockup.png" width="1600" height="1205"
+                     loading="lazy" decoding="async"
+                     alt="Dataly dashboard shown on a desktop screen and an iPhone side by side">
+              </div>
+              <div class="case-shot tall">
+                <img class="contain" src="images/dataly/dataly-mobile.png" width="856" height="1852"
+                     loading="lazy" decoding="async"
+                     alt="Dataly mobile dashboard with an icon-only sidebar, stacked Quarter and Annual cards, and the Rates chart and table">
+              </div>
+            </div>
+          </article>
+
+
+          <!-- ---------- More UI/UX projects ----------
+               To add one, copy a <div class="col-12 col-md-6 d-flex"> block. -->
+          <div class="row g-4">
+
+            <!-- Telestration Tool -->
+            <div class="col-12 col-md-6 d-flex">
+              <article class="panel tile ui-card">
+                <div class="tile-media">
+                  <img class="cover"
+                       src="images/ui/telestration.jpg" width="1400" height="788"
+                       loading="lazy" decoding="async"
+                       alt="Telestration tool: soccer footage with drawn field lines and a mini-map of player positions, above a toolbar of line, arc, arrow and dotted-line tools, chroma key controls and a colour palette">
+                </div>
+                <div class="tile-body">
+                  <div class="eyebrow">UI/UX · Broadcast tool</div>
+                  <h3 class="tile-title">Telestration Tool</h3>
+                  <div class="meta">
+                    <div>
+                      <div class="meta-label">Deliverable</div>
+                      <div>Tool UI and icon set</div>
+                    </div>
+                    <div>
+                      <div class="meta-label">Company</div>
+                      <div>Evertz</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Hardware Control dial -->
+            <div class="col-12 col-md-6 d-flex">
+              <article class="panel tile ui-card">
+                <div class="tile-media">
+                  <img class="cover"
+                       src="images/ui/hardware-dial.jpg" width="1400" height="930"
+                       loading="lazy" decoding="async"
+                       alt="Six states of a round touchscreen dial showing Microphone 1 at 70 percent: screen rotate, swipe left and right, multi-stack sliders, tactile control and voice controls">
+                </div>
+                <div class="tile-body">
+                  <div class="eyebrow">UI/UX · Hardware interface</div>
+                  <h3 class="tile-title">Hardware Control Dial</h3>
+                  <div class="meta">
+                    <div>
+                      <div class="meta-label">Deliverable</div>
+                      <div>Interaction design</div>
+                    </div>
+                    <div>
+                      <div class="meta-label">Company</div>
+                      <div>Evertz</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Operations web app -->
+            <div class="col-12 col-md-6 d-flex">
+              <article class="panel tile ui-card">
+                <div class="tile-media">
+                  <img class="cover"
+                       src="images/ui/operations-web-app.jpg" width="1400" height="1307"
+                       loading="lazy" decoding="async"
+                       alt="Broadcast operations web app home screen: an Apps launcher with Broadcast, Workers, Scheduler, Jobs, Devices, Imports and HUD tiles, a Devices list, Imports folders and a Jobs table">
+                </div>
+                <div class="tile-body">
+                  <div class="eyebrow">UI/UX · Web app</div>
+                  <h3 class="tile-title">Operations Web App</h3>
+                  <div class="meta">
+                    <div>
+                      <div class="meta-label">Deliverable</div>
+                      <div>Web app mockups</div>
+                    </div>
+                    <div>
+                      <div class="meta-label">Company</div>
+                      <div>Evertz</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- =====================================================
+           LOGO DESIGN
+           ===================================================== -->
+      <section id="work">
+        <div class="wrap section">
+
+          <div class="section-head">
+            <h2 class="section-title">Logo Design</h2>
+            <div class="section-note">Logos and brand identities · freelance and start-up work</div>
+          </div>
+
+
+          <!-- ---------- Featured: Valespring ---------- -->
+          <article class="panel">
+            <div class="feature-media">
+              <div class="feature-pane pane-narrow" style="background: linear-gradient(135deg, #F7EFE9, #E6D3C6)">
+                <img class="contain"
+                     src="images/valespring-primary.png" width="612" height="360"
+                     loading="lazy" decoding="async"
+                     alt="Valespring Cosmetic Surgery Institute logo with a bold V mark">
+              </div>
+            </div>
+
+            <div class="feature-body">
+              <div class="feature-text">
+                <div class="eyebrow">Featured · Brand identity</div>
+                <h3 class="feature-title">Valespring Cosmetic Surgery Institute</h3>
+              </div>
+
+              <div class="meta">
+                <div>
+                  <div class="meta-label">Deliverable</div>
+                  <div>Logo</div>
+                </div>
+                <div>
+                  <div class="meta-label">Type</div>
+                  <div>Freelance</div>
+                </div>
+                <div>
+                  <div class="meta-label">Location</div>
+                  <div>Richmond Hill, ON</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+
+          <!-- ---------- Project grid ---------- -->
+          <div class="row g-4">
+
+            <!-- Katsudo -->
+            <div class="col-12 col-md-6 col-lg-4 d-flex">
+              <article class="panel tile">
+                <div class="tile-media" style="background: linear-gradient(135deg, #FFF5EF, #F8D7CC)">
+                  <img class="contain"
+                       src="images/katsudo.png" width="612" height="360"
+                       loading="lazy" decoding="async"
+                       alt="Katsudo logo: a red folded-paper bird above a thin wordmark">
+                </div>
+                <div class="tile-body">
+                  <div class="eyebrow">Brand identity</div>
+                  <h3 class="tile-title">Katsudo</h3>
+                  <div class="meta">
+                    <div>
+                      <div class="meta-label">Deliverable</div>
+                      <div>Logo and wordmark</div>
+                    </div>
+                    <div>
+                      <div class="meta-label">Type</div>
+                      <div>Freelance</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Grandville -->
+            <div class="col-12 col-md-6 col-lg-4 d-flex">
+              <article class="panel tile">
+                <div class="tile-media" style="background: linear-gradient(135deg, #F1EDE6, #D8CFC0)">
+                  <img class="contain"
+                       src="images/grandville.png" width="612" height="360"
+                       loading="lazy" decoding="async"
+                       alt="Grandville Design and Build logo: a serif GRANDVILLE wordmark above spaced capitals reading DESIGN &amp; BUILD">
+                </div>
+                <div class="tile-body">
+                  <div class="eyebrow">Brand identity</div>
+                  <h3 class="tile-title">Grandville Design &amp; Build</h3>
+                  <div class="meta">
+                    <div>
+                      <div class="meta-label">Deliverable</div>
+                      <div>Wordmark</div>
+                    </div>
+                    <div>
+                      <div class="meta-label">Type</div>
+                      <div>Freelance</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- FilmStack -->
+            <div class="col-12 col-md-6 col-lg-4 d-flex">
+              <article class="panel tile">
+                <div class="tile-media" style="background: linear-gradient(135deg, #C02D3B, #861A26)">
+                  <img class="contain"
+                       src="images/filmstack.png" width="612" height="360"
+                       loading="lazy" decoding="async"
+                       alt="FilmStack logo: a cartoon stack of pancakes with glasses, above the wordmark">
+                </div>
+                <div class="tile-body">
+                  <div class="eyebrow">Brand identity</div>
+                  <h3 class="tile-title">FilmStack</h3>
+                  <div class="meta">
+                    <div>
+                      <div class="meta-label">Deliverable</div>
+                      <div>Mascot logo</div>
+                    </div>
+                    <div>
+                      <div class="meta-label">Type</div>
+                      <div>Freelance</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Vue -->
+            <div class="col-12 col-md-6 col-lg-4 d-flex">
+              <article class="panel tile">
+                <div class="tile-media" style="background: linear-gradient(135deg, #F4F5FB, #D9DCF0)">
+                  <img class="contain"
+                       src="images/vue.png" width="612" height="360"
+                       loading="lazy" decoding="async"
+                       alt="Vue logo: a blue faceted triangle beside the letters VUE">
+                </div>
+                <div class="tile-body">
+                  <div class="eyebrow">Brand identity</div>
+                  <h3 class="tile-title">Vue</h3>
+                  <div class="meta">
+                    <div>
+                      <div class="meta-label">Deliverable</div>
+                      <div>Logo</div>
+                    </div>
+                    <div>
+                      <div class="meta-label">Type</div>
+                      <div>Freelance</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- FocusMe -->
+            <div class="col-12 col-md-6 col-lg-4 d-flex">
+              <article class="panel tile">
+                <div class="tile-media" style="background: linear-gradient(135deg, #2A8FD0, #164F8C)">
+                  <img class="contain"
+                       src="images/focusme.png" width="612" height="360"
+                       loading="lazy" decoding="async"
+                       alt="FocusMe logo in white: a thin wordmark with a clock-face O, a bold Me, and the tagline Prioritize your life">
+                </div>
+                <div class="tile-body">
+                  <div class="eyebrow">Brand identity</div>
+                  <h3 class="tile-title">FocusMe</h3>
+                  <div class="meta">
+                    <div>
+                      <div class="meta-label">Deliverable</div>
+                      <div>Logo and tagline</div>
+                    </div>
+                    <div>
+                      <div class="meta-label">Type</div>
+                      <div>Freelance</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Notifik -->
+            <div class="col-12 col-md-6 col-lg-4 d-flex">
+              <article class="panel tile">
+                <div class="tile-media" style="background: linear-gradient(135deg, #6FD3B0, #3FA584)">
+                  <img class="contain"
+                       src="images/notifik.png" width="612" height="360"
+                       loading="lazy" decoding="async"
+                       alt="Notifik logo: a circle containing two facing triangles, beside the Notifik wordmark">
+                </div>
+                <div class="tile-body">
+                  <div class="eyebrow">Brand identity</div>
+                  <h3 class="tile-title">Notifik</h3>
+                  <div class="meta">
+                    <div>
+                      <div class="meta-label">Deliverable</div>
+                      <div>Logo and icon variants</div>
+                    </div>
+                    <div>
+                      <div class="meta-label">Type</div>
+                      <div>Freelance</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Cheddar Tree -->
+            <div class="col-12 col-md-6 col-lg-4 d-flex">
+              <article class="panel tile">
+                <div class="tile-media" style="background: linear-gradient(135deg, #FBD03A, #F0A800)">
+                  <img class="contain"
+                       src="images/cheddar-tree.png" width="612" height="360"
+                       loading="lazy" decoding="async"
+                       alt="Cheddar Tree logo: a wedge of cheese with a tree cut into it, above the wordmark">
+                </div>
+                <div class="tile-body">
+                  <div class="eyebrow">Brand identity</div>
+                  <h3 class="tile-title">Cheddar Tree</h3>
+                  <div class="meta">
+                    <div>
+                      <div class="meta-label">Deliverable</div>
+                      <div>Logo</div>
+                    </div>
+                    <div>
+                      <div class="meta-label">Type</div>
+                      <div>Freelance</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Indie Harbor -->
+            <div class="col-12 col-md-6 col-lg-4 d-flex">
+              <article class="panel tile">
+                <div class="tile-media" style="background: linear-gradient(135deg, #F0FAFF, #C9ECF6)">
+                  <img class="contain"
+                       src="images/indieharbor.png" width="612" height="360"
+                       loading="lazy" decoding="async"
+                       alt="Indie Harbor logo: a blue circle with a figure inside, above a lowercase wordmark">
+                </div>
+                <div class="tile-body">
+                  <div class="eyebrow">Brand identity</div>
+                  <h3 class="tile-title">Indie Harbor</h3>
+                  <div class="meta">
+                    <div>
+                      <div class="meta-label">Deliverable</div>
+                      <div>Logo</div>
+                    </div>
+                    <div>
+                      <div class="meta-label">Type</div>
+                      <div>Freelance</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- MixEngine -->
+            <div class="col-12 col-md-6 col-lg-4 d-flex">
+              <article class="panel tile">
+                <div class="tile-media" style="background: linear-gradient(135deg, #FFF7EE, #FFDDB8)">
+                  <img class="contain"
+                       src="images/mixengine-primary.png" width="612" height="360"
+                       loading="lazy" decoding="async"
+                       alt="MixEngine wordmark in orange and black with a slashing X">
+                </div>
+                <div class="tile-body">
+                  <div class="eyebrow">Brand identity</div>
+                  <h3 class="tile-title">MixEngine</h3>
+                  <div class="meta">
+                    <div>
+                      <div class="meta-label">Deliverable</div>
+                      <div>Wordmark</div>
+                    </div>
+                    <div>
+                      <div class="meta-label">Type</div>
+                      <div>Freelance</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Conchee -->
+            <div class="col-12 col-md-6 col-lg-4 d-flex">
+              <article class="panel tile">
+                <div class="tile-media" style="background: linear-gradient(135deg, #FFF2F6, #F7CFDD); padding: 40px 48px">
+                  <img class="contain"
+                       src="images/conchee.svg" width="273" height="75"
+                       loading="lazy" decoding="async"
+                       alt="Conchee logo: a seashell mark in a pink-to-magenta gradient beside a lowercase conchee wordmark">
+                </div>
+                <div class="tile-body">
+                  <div class="eyebrow">Brand identity</div>
+                  <h3 class="tile-title">Conchee</h3>
+                  <div class="meta">
+                    <div>
+                      <div class="meta-label">Deliverable</div>
+                      <div>Logo and icon set</div>
+                    </div>
+                    <div>
+                      <div class="meta-label">Type</div>
+                      <div>Freelance</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+          <!-- /Project grid -->
+
+
+          <!-- ---------- Companies I've worked with ----------
+               To add one, copy an <a class="client"> block and change the link and logo.
+               A company without a website can use <div class="client"> instead of <a>. -->
+          <div class="archive">
+            <div class="section-head">
+              <h3 class="archive-title">Companies I've worked with</h3>
+              <div class="section-note">In-house, contract and freelance</div>
+            </div>
+
+            <div class="client-grid">
+              <a class="client" href="https://evertz.com/" target="_blank" rel="noopener">
+                <img src="images/clients/evertz.png" width="800" height="237"
+                     loading="lazy" decoding="async" alt="Evertz Microsystems website">
+              </a>
+
+              <a class="client" href="https://www.opslevel.com/" target="_blank" rel="noopener">
+                <img src="images/clients/opslevel.svg" width="644" height="145"
+                     loading="lazy" decoding="async" alt="OpsLevel website">
+              </a>
+
+              <a class="client" href="https://www.physiomed.ca/" target="_blank" rel="noopener">
+                <img src="images/clients/physiomed.png" width="482" height="62"
+                     loading="lazy" decoding="async" alt="PhysioMed website">
+              </a>
+
+              <a class="client" href="https://www.youtube.com/@FilmStack" target="_blank" rel="noopener">
+                <img src="images/clients/filmstack-wordmark.png" width="388" height="76"
+                     loading="lazy" decoding="async" alt="FilmStack YouTube channel">
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- =====================================================
+           EXPERIENCE
+           ===================================================== -->
+      <section id="experience" class="experience">
+        <div class="wrap section">
+          <h2 class="section-title">Experience</h2>
+
+          <div class="jobs">
+
+            <div class="job">
+              <div class="job-dates">2016 to present</div>
+              <div class="job-body">
+                <h3 class="job-title">UI/UX Designer and Graphic Designer</h3>
+                <div class="job-org">Evertz Microsystems · Burlington, ON</div>
+                <p class="job-desc">
+                  Created user-friendly layouts for clients: wireframes, mockups and live demos that kept the
+                  final product on target. Also produced icons, logos, marketing videos, brochures, posters
+                  and cut-sheets.
+                </p>
+              </div>
+            </div>
+
+            <div class="job">
+              <div class="job-dates">2013 to present</div>
+              <div class="job-body">
+                <h3 class="job-title">Freelance Designer</h3>
+                <div class="job-org">Self-employed</div>
+                <p class="job-desc">
+                  Freelance logo and brand identity projects, including the work shown above: Valespring,
+                  Katsudo, Grandville, FilmStack, FocusMe, Notifik, Cheddar Tree, MixEngine and more.
+                </p>
+              </div>
+            </div>
+
+            <div class="job">
+              <div class="job-dates">2013 to 2016</div>
+              <div class="job-body">
+                <h3 class="job-title">Graphic Designer and Web Developer</h3>
+                <div class="job-org">Indie Harbor (start-up) · Mississauga, ON</div>
+                <p class="job-desc">
+                  Designed the main logo plus badges and other digital assets for the website, and
+                  contributed to its front-end development.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- =====================================================
+           ABOUT
+           ===================================================== -->
+      <section id="about">
+        <div class="wrap about-inner">
+
+          <div class="portrait">
+            <img class="cover"
+                 src="images/portrait.jpg" width="683" height="854"
+                 loading="lazy" decoding="async"
+                 alt="Portrait of Jibran Siddiqui, smiling, in glasses and a dark blazer">
+          </div>
+
+          <div class="about-text">
+            <h2 class="section-title">About</h2>
+
+            <p>
+              I'm a UI/UX and graphic designer based in Waterdown, Ontario. I studied at OCAD University
+              in Toronto, and for the last ten years I've designed user-friendly layouts, wireframes,
+              mockups and live demos for clients at Evertz Microsystems in Burlington.
+            </p>
+
+            <div class="chips">
+              <span class="chip">Figma</span>
+              <span class="chip">Adobe XD</span>
+              <span class="chip">Photoshop</span>
+              <span class="chip">Illustrator</span>
+              <span class="chip">InDesign</span>
+              <span class="chip">HTML5 and CSS3</span>
+              <span class="chip">Bootstrap</span>
+              <span class="chip">Final Cut Pro</span>
+              <span class="chip">Blender</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         CONTACT + FOOTER
+         ===================================================== -->
+    <footer id="contact" class="contact">
+      <div class="wrap contact-inner">
+
+        <h2 class="contact-title">Have a logo or an interface <span class="accent-soft">to design?</span></h2>
+
+        <div class="d-flex flex-column gap-2 align-items-start">
+          <div class="contact-label">Email</div>
+          <a class="contact-email" href="mailto:jibran.siddiqui93@gmail.com">jibran.siddiqui93@gmail.com</a>
+        </div>
+
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/jibran-siddiqui-39b969236/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+
+        <div class="footer">
+          <span>© 2026 Jibran Siddiqui</span>
+          <a href="#top">Back to top</a>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+
+  <!-- =====================================================
+       SCRIPTS
+       ===================================================== -->
+  <!-- Image viewer (one shared modal, filled in by the script below) -->
+  <div class="modal fade viewer" id="image-viewer" tabindex="-1" aria-label="Image viewer" aria-hidden="true">
+    <button type="button" class="viewer-close" data-bs-dismiss="modal" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+        <path d="M3 3 L15 15 M15 3 L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </svg>
+    </button>
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content">
+        <div class="modal-body">
+          <img class="viewer-img" src="" alt="">
+          <p class="viewer-caption"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Click (or press Enter on) any project image to open it full size.
+    (function () {
+      var selector = '.tile-media img, .feature-pane img, .case-hero img, .case-shot img';
+      var modalEl  = document.getElementById('image-viewer');
+      var bigImg   = modalEl.querySelector('.viewer-img');
+      var caption  = modalEl.querySelector('.viewer-caption');
+      var modal    = new bootstrap.Modal(modalEl);
+
+      // Make every project image keyboard-reachable and announce it as a button
+      document.querySelectorAll(selector).forEach(function (img) {
+        img.classList.add('zoomable');
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', 'View larger: ' + (img.alt || 'project image'));
+      });
+
+      function open(img) {
+        bigImg.src = img.currentSrc || img.src;
+        bigImg.alt = img.alt;
+        // Show it on the same background as its card (keeps transparent logos visible)
+        var bg = getComputedStyle(img.parentElement);
+        bigImg.style.background = bg.backgroundImage !== 'none' ? bg.backgroundImage : bg.backgroundColor;
+        caption.textContent = img.alt;
+        modal.show();
+      }
+
+      document.addEventListener('click', function (e) {
+        var img = e.target.closest && e.target.closest(selector);
+        if (img) open(img);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches(selector)) {
+          e.preventDefault();
+          open(e.target);
+        }
+      });
+
+      // Clear the image after closing so the old one doesn't flash next time
+      modalEl.addEventListener('hidden.bs.modal', function () {
+        bigImg.src = '';
+      });
+    })();
+  </script>
+
+  <script>
+    // Smooth in-page scrolling for # links (always animated)
+    // and closes the mobile menu after a link is clicked.
+    (function () {
+      function jump(y) {
+        window.scrollTo({ top: y, behavior: 'instant' });
+      }
+
+      function ease(t) {
+        return t < 0.5
+          ? 4 * t * t * t
+          : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function glide(to) {
+        var box  = document.scrollingElement || document.documentElement;
+        var from = box.scrollTop;
+        var dist = to - from;
+        var dur  = Math.min(1100, 450 + Math.abs(dist) * 0.25);
+        var t0   = null;
+
+        if (Math.abs(dist) < 2) {
+          jump(to);
+          return;
+        }
+
+        function step(ts) {
+          if (t0 === null) t0 = ts;
+          var p = Math.min(1, (ts - t0) / dur);
+          jump(from + dist * ease(p));
+          if (p < 1) requestAnimationFrame(step);
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+
+        var id = a.getAttribute('href').slice(1);
+        var target = id ? document.getElementById(id) : null;
+        if (id && !target) return;
+
+        e.preventDefault();
+
+        // Close the mobile menu if it's open
+        var nav = document.getElementById('site-nav');
+        if (nav && nav.classList.contains('show') && window.bootstrap) {
+          window.bootstrap.Collapse.getOrCreateInstance(nav).hide();
+        }
+
+        var top = target ? target.getBoundingClientRect().top + window.pageYOffset : 0;
+        glide(Math.max(0, top));
+
+        if (id) history.replaceState(null, '', '#' + id);
+      });
+    })();
+  </script>
+</body>
+</html>

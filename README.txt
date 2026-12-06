@@ -1,5 +1,5 @@
 Jibran Siddiqui portfolio site (static, no build step)
-Live at https://jsiddiqui93.github.io/
+Live at https://jibransiddiqui.github.io/
 
 Open index.html in a browser. Keep the images folder next to it.
 Fonts and Bootstrap load from the internet, so the first view needs a connection.

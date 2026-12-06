@@ -425,9 +425,48 @@
       transform: translateZ(0) scale(1.05);
     }
 
+    /* Screen captures are cropped from the top so headers stay visible;
+       clicking opens the full screen. */
+    .case-hero img.top,
+    .case-shot img.top {
+      object-position: top;
+    }
+
+    /* Full-screen galleries: desktop screens in a 2x2 grid,
+       then phone screens in a row of four. */
+    .case-gallery.desktop-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: none;
+      grid-auto-rows: 320px;
+    }
+
+    .case-gallery.phone-grid {
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: none;
+      grid-auto-rows: 440px;
+    }
+
     @media (max-width: 767.98px) {
       .case-hero {
         height: 280px;
+      }
+
+      .case-gallery.desktop-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+      }
+
+      .case-gallery.desktop-grid .case-shot {
+        height: 240px;
+      }
+
+      .case-gallery.phone-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: auto;
+      }
+
+      .case-gallery.phone-grid .case-shot {
+        height: 360px;
       }
 
       .case-gallery {
@@ -1055,9 +1094,9 @@
           <!-- ---------- Case study: Dataly ---------- -->
           <article class="panel case">
             <div class="case-hero">
-              <img src="images/dataly/dataly-angled.jpg" width="2400" height="1808"
+              <img class="top" src="images/dataly/dataly-desktop-overview.png" width="1440" height="1080"
                    loading="lazy" decoding="async"
-                   alt="Angled close-up of the Dataly finance dashboard on desktop and mobile screens over a bright green background, showing sparkline cards, a rates bar chart with data table, and an investment curve">
+                   alt="Dataly desktop dashboard overview: sidebar navigation, Quarter, Annual and Investment differential cards, an Investment curve comparing incoming and outgoing, and a Dataset rates table">
             </div>
 
             <div class="feature-body">
@@ -1066,9 +1105,11 @@
                 <h3 class="feature-title">Dataly</h3>
                 <p class="feature-desc">
                   A dashboard proposal exploring how to present large-scale financial data so it reads
-                  at a glance. Quarterly and annual figures sit above sparkline trends, a rates bar chart
-                  is paired with its data table, and an investment curve compares incoming and outgoing
-                  money. The layout adapts from a desktop sidebar to a compact mobile view.
+                  at a glance. The overview pairs quarterly and annual figures with an investment curve
+                  comparing incoming and outgoing money and a table of dataset rates. A database view
+                  filters and compares datasets, alerts arrive in a messages inbox, and a chat assistant
+                  answers questions about the data. Every screen adapts from a desktop sidebar to a
+                  mobile layout with bottom navigation.
                 </p>
               </div>
 
@@ -1088,21 +1129,49 @@
               </div>
             </div>
 
-            <div class="case-gallery">
+            <div class="case-gallery desktop-grid">
               <div class="case-shot">
-                <img class="cover" src="images/dataly/dataly-desktop.jpg" width="1600" height="1080"
+                <img class="cover top" src="images/dataly/dataly-desktop-database.png" width="1440" height="1080"
                      loading="lazy" decoding="async"
-                     alt="Dataly desktop dashboard: sidebar navigation, Quarter and Annual sparkline cards, a Rates chart and table, and an Investment Curve comparing incoming and outgoing">
+                     alt="Dataly desktop Database screen: summary of positive and negative returns, a filterable dataset list, and a details panel comparing rates across all six datasets">
               </div>
-              <div class="case-shot" style="padding: 16px; box-sizing: border-box">
-                <img class="contain" src="images/dataly/dataly-mockup.png" width="1600" height="1205"
+              <div class="case-shot">
+                <img class="cover top" src="images/dataly/dataly-desktop-messages.png" width="1440" height="1080"
                      loading="lazy" decoding="async"
-                     alt="Dataly dashboard shown on a desktop screen and an iPhone side by side">
+                     alt="Dataly desktop Messages screen: an inbox of alerts and team updates beside an open alert that Data Set 4 dropped below -50%, with key figures and a return trend chart">
               </div>
-              <div class="case-shot tall">
-                <img class="contain" src="images/dataly/dataly-mobile.png" width="856" height="1852"
+              <div class="case-shot">
+                <img class="cover top" src="images/dataly/dataly-desktop-chat.png" width="1440" height="1080"
                      loading="lazy" decoding="async"
-                     alt="Dataly mobile dashboard with an icon-only sidebar, stacked Quarter and Annual cards, and the Rates chart and table">
+                     alt="Dataly desktop Chat screen: recent conversations beside an assistant answer ranking datasets by May return with a bar chart and suggested follow-ups">
+              </div>
+              <div class="case-shot">
+                <img class="cover top" src="images/dataly/dataly-desktop-account.png" width="1440" height="1080"
+                     loading="lazy" decoding="async"
+                     alt="Dataly desktop Account screen: profile summary, workspace storage, profile fields, notification toggles and security settings">
+              </div>
+            </div>
+
+            <div class="case-gallery phone-grid">
+              <div class="case-shot">
+                <img class="cover top" src="images/dataly/dataly-mobile-overview.png" width="390" height="1416"
+                     loading="lazy" decoding="async"
+                     alt="Dataly mobile dashboard: Quarter and Annual cards, the Investment curve, and dataset rates with bottom tab navigation">
+              </div>
+              <div class="case-shot">
+                <img class="cover top" src="images/dataly/dataly-mobile-database.png" width="390" height="1237"
+                     loading="lazy" decoding="async"
+                     alt="Dataly mobile Database screen: search, All, Positive and Negative filters, and a card for each dataset's rate, return and update date">
+              </div>
+              <div class="case-shot">
+                <img class="cover top" src="images/dataly/dataly-mobile-messages.png" width="390" height="1000"
+                     loading="lazy" decoding="async"
+                     alt="Dataly mobile Messages screen: a highlighted alert for Data Set 4 with quick actions, above a list of earlier messages">
+              </div>
+              <div class="case-shot">
+                <img class="cover top" src="images/dataly/dataly-mobile-chat.png" width="390" height="970"
+                     loading="lazy" decoding="async"
+                     alt="Dataly mobile Chat screen: the assistant ranking May returns with inline bars, suggested follow-ups and a question field">
               </div>
             </div>
           </article>

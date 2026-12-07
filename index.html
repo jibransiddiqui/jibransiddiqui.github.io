@@ -452,6 +452,9 @@
     .case-slide img.screen.phone {
       border-radius: 18px;
       max-width: calc(50% - 20px);
+      /* follow the phone's own rounded corners rather than a fixed box */
+      box-shadow: none;
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.45));
     }
 
     /* Label for the current screen, bottom-left over the frame */
@@ -1106,17 +1109,17 @@
          ===================================================== -->
     <div class="band">
       <div class="wrap band-inner">
-        <span>Logos and wordmarks</span>
+        <span>UI/UX design</span>
         <span class="band-sep" aria-hidden="true">/</span>
-        <span>Brand identity</span>
+        <span>Web and mobile apps</span>
         <span class="band-sep" aria-hidden="true">/</span>
         <span>Wireframes</span>
         <span class="band-sep" aria-hidden="true">/</span>
-        <span>Mockups</span>
+        <span>Prototypes</span>
         <span class="band-sep" aria-hidden="true">/</span>
-        <span>Live demos</span>
+        <span>Design systems</span>
         <span class="band-sep" aria-hidden="true">/</span>
-        <span>Marketing video</span>
+        <span>Logos and marketing</span>
       </div>
     </div>
 
@@ -1386,7 +1389,7 @@
                   <div class="case-slide cover-slide">
                     <img src="images/relay/relay-angled.jpg" width="2400" height="1808"
                          loading="lazy"
-                         alt="Angled close-up of Relay screens on a dark slate background: the home dashboard with apps, devices, imports and the jobs table, a failed remote feed job detail, the scheduler and the on-call phone app">
+                         alt="Angled close-up of light-mode Relay screens on a soft blue-grey background: the home dashboard with apps, devices, imports and the jobs table, the scheduler, a failed remote feed job detail and the on-call phone app">
                   </div>
                 </div>
 
@@ -1521,32 +1524,6 @@
           <!-- ---------- Project grid ---------- -->
           <div class="row g-4">
 
-            <!-- Katsudo -->
-            <div class="col-12 col-md-6 col-lg-4 d-flex">
-              <article class="panel tile">
-                <div class="tile-media" style="background: linear-gradient(135deg, #FFF5EF, #F8D7CC)">
-                  <img class="contain"
-                       src="images/katsudo.png" width="612" height="360"
-                       loading="lazy" decoding="async"
-                       alt="Katsudo logo: a red folded-paper bird above a thin wordmark">
-                </div>
-                <div class="tile-body">
-                  <div class="eyebrow">Brand identity</div>
-                  <h3 class="tile-title">Katsudo</h3>
-                  <div class="meta">
-                    <div>
-                      <div class="meta-label">Deliverable</div>
-                      <div>Logo and wordmark</div>
-                    </div>
-                    <div>
-                      <div class="meta-label">Type</div>
-                      <div>Freelance</div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </div>
-
             <!-- Grandville -->
             <div class="col-12 col-md-6 col-lg-4 d-flex">
               <article class="panel tile">
@@ -1589,58 +1566,6 @@
                     <div>
                       <div class="meta-label">Deliverable</div>
                       <div>Mascot logo</div>
-                    </div>
-                    <div>
-                      <div class="meta-label">Type</div>
-                      <div>Freelance</div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <!-- Vue -->
-            <div class="col-12 col-md-6 col-lg-4 d-flex">
-              <article class="panel tile">
-                <div class="tile-media" style="background: linear-gradient(135deg, #F4F5FB, #D9DCF0)">
-                  <img class="contain"
-                       src="images/vue.png" width="612" height="360"
-                       loading="lazy" decoding="async"
-                       alt="Vue logo: a blue faceted triangle beside the letters VUE">
-                </div>
-                <div class="tile-body">
-                  <div class="eyebrow">Brand identity</div>
-                  <h3 class="tile-title">Vue</h3>
-                  <div class="meta">
-                    <div>
-                      <div class="meta-label">Deliverable</div>
-                      <div>Logo</div>
-                    </div>
-                    <div>
-                      <div class="meta-label">Type</div>
-                      <div>Freelance</div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <!-- FocusMe -->
-            <div class="col-12 col-md-6 col-lg-4 d-flex">
-              <article class="panel tile">
-                <div class="tile-media" style="background: linear-gradient(135deg, #2A8FD0, #164F8C)">
-                  <img class="contain"
-                       src="images/focusme.png" width="612" height="360"
-                       loading="lazy" decoding="async"
-                       alt="FocusMe logo in white: a thin wordmark with a clock-face O, a bold Me, and the tagline Prioritize your life">
-                </div>
-                <div class="tile-body">
-                  <div class="eyebrow">Brand identity</div>
-                  <h3 class="tile-title">FocusMe</h3>
-                  <div class="meta">
-                    <div>
-                      <div class="meta-label">Deliverable</div>
-                      <div>Logo and tagline</div>
                     </div>
                     <div>
                       <div class="meta-label">Type</div>
@@ -1719,32 +1644,6 @@
                     <div>
                       <div class="meta-label">Deliverable</div>
                       <div>Logo</div>
-                    </div>
-                    <div>
-                      <div class="meta-label">Type</div>
-                      <div>Freelance</div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <!-- MixEngine -->
-            <div class="col-12 col-md-6 col-lg-4 d-flex">
-              <article class="panel tile">
-                <div class="tile-media" style="background: linear-gradient(135deg, #FFF7EE, #FFDDB8)">
-                  <img class="contain"
-                       src="images/mixengine-primary.png" width="612" height="360"
-                       loading="lazy" decoding="async"
-                       alt="MixEngine wordmark in orange and black with a slashing X">
-                </div>
-                <div class="tile-body">
-                  <div class="eyebrow">Brand identity</div>
-                  <h3 class="tile-title">MixEngine</h3>
-                  <div class="meta">
-                    <div>
-                      <div class="meta-label">Deliverable</div>
-                      <div>Wordmark</div>
                     </div>
                     <div>
                       <div class="meta-label">Type</div>
@@ -1848,8 +1747,8 @@
                 <h3 class="job-title">Freelance Designer</h3>
                 <div class="job-org">Self-employed</div>
                 <p class="job-desc">
-                  Freelance logo and brand identity projects, including the work shown above: Valespring,
-                  Katsudo, Grandville, FilmStack, FocusMe, Notifik, Cheddar Tree, MixEngine and more.
+                  Freelance UI design for web and mobile apps, from wireframes and mockups to polished
+                  screens, alongside logo and brand identity work for start-ups and small businesses.
                 </p>
               </div>
             </div>

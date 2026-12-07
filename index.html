@@ -403,11 +403,11 @@
     /* Slide animation: a smoother, slightly longer slide than Bootstrap's default,
        and the incoming screens drift in and settle. */
     .case-carousel .carousel-item {
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.42s cubic-bezier(0.25, 1, 0.5, 1);
     }
 
     .case-carousel .carousel-item img {
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+      transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease;
     }
 
     .case-carousel .carousel-item-next:not(.carousel-item-start) img,
@@ -416,10 +416,22 @@
       opacity: 0.4;
     }
 
+    /* With "reduce motion" on (e.g. Windows animation effects off), keep the
+       slide, since it shows where you are, but make it quicker and drop the drift.
+       Bootstrap turns the slide off in this mode, so it is restored here. */
     @media (prefers-reduced-motion: reduce) {
-      .case-carousel .carousel-item,
+      .case-carousel .carousel-item {
+        transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+      }
+
       .case-carousel .carousel-item img {
         transition: none;
+      }
+
+      .case-carousel .carousel-item-next:not(.carousel-item-start) img,
+      .case-carousel .carousel-item-prev:not(.carousel-item-end) img {
+        transform: none;
+        opacity: 1;
       }
     }
 
@@ -1080,6 +1092,51 @@
     .viewer-close:hover,
     .viewer-close:focus-visible {
       background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Previous / next arrows in the viewer, shown when the image has neighbours */
+    .viewer-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 52px;
+      height: 52px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      transition: background 0.2s ease;
+    }
+
+    .viewer-nav[hidden] {
+      display: none;
+    }
+
+    .viewer-prev { left: 16px; }
+    .viewer-next { right: 16px; }
+
+    .viewer-nav:hover,
+    .viewer-nav:focus-visible {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .viewer-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: rgba(215, 218, 227, 0.7);
+    }
+
+    /* keep the image clear of the arrows on wider screens */
+    @media (min-width: 768px) {
+      .viewer .modal-dialog {
+        padding: 0 72px;
+      }
     }
 
     .modal-backdrop.show {
@@ -1902,11 +1959,22 @@
         <path d="M3 3 L15 15 M15 3 L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
       </svg>
     </button>
+    <button type="button" class="viewer-nav viewer-prev" aria-label="Previous image" hidden>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M12.5 4 6.5 10l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </button>
+    <button type="button" class="viewer-nav viewer-next" aria-label="Next image" hidden>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M7.5 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </button>
     <div class="modal-dialog modal-dialog-centered modal-xl">
       <div class="modal-content">
         <div class="modal-body">
           <img class="viewer-img" src="" alt="">
           <p class="viewer-caption"></p>
+          <div class="viewer-count" aria-live="polite"></div>
         </div>
       </div>
     </div>
@@ -1931,15 +1999,59 @@
         img.setAttribute('aria-label', 'View larger: ' + (img.alt || 'project image'));
       });
 
-      function open(img) {
+      var prevBtn  = modalEl.querySelector('.viewer-prev');
+      var nextBtn  = modalEl.querySelector('.viewer-next');
+      var counter  = modalEl.querySelector('.viewer-count');
+      var group    = [];   // the images you can step through
+      var index    = 0;
+
+      // Images in the same case-study carousel step together; every other
+      // project image (logos, featured work) forms one group of its own.
+      function groupFor(img) {
+        var carousel = img.closest('.case-carousel');
+        var all = Array.prototype.slice.call(document.querySelectorAll(selector));
+        return all.filter(function (other) {
+          return carousel ? other.closest('.case-carousel') === carousel
+                          : !other.closest('.case-carousel');
+        });
+      }
+
+      function show(img, direction) {
         bigImg.src = img.currentSrc || img.src;
         bigImg.alt = img.alt;
         // Show it on the same background as its card (keeps transparent logos visible)
         var bg = getComputedStyle(img.parentElement);
         bigImg.style.background = bg.backgroundImage !== 'none' ? bg.backgroundImage : bg.backgroundColor;
         caption.textContent = img.alt;
+
+        var many = group.length > 1;
+        prevBtn.hidden = nextBtn.hidden = !many;
+        counter.textContent = many ? (index + 1) + ' / ' + group.length : '';
+
+        // Slide the new image in from the side you moved towards
+        if (direction && bigImg.animate) {
+          bigImg.animate([
+            { transform: 'translateX(' + (direction * 32) + 'px)', opacity: 0 },
+            { transform: 'none', opacity: 1 }
+          ], { duration: 200, easing: 'cubic-bezier(0.25, 1, 0.5, 1)' });
+        }
+      }
+
+      function open(img) {
+        group = groupFor(img);
+        index = Math.max(0, group.indexOf(img));
+        show(img, 0);
         modal.show();
       }
+
+      function step(direction) {
+        if (group.length < 2) return;
+        index = (index + direction + group.length) % group.length;
+        show(group[index], direction);
+      }
+
+      prevBtn.addEventListener('click', function () { step(-1); });
+      nextBtn.addEventListener('click', function () { step(1); });
 
       document.addEventListener('click', function (e) {
         var img = e.target.closest && e.target.closest(selector);
@@ -1947,10 +2059,25 @@
       });
 
       document.addEventListener('keydown', function (e) {
+        if (modalEl.classList.contains('show')) {
+          if (e.key === 'ArrowLeft')  { e.preventDefault(); step(-1); }
+          if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+          return;
+        }
         if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches(selector)) {
           e.preventDefault();
           open(e.target);
         }
+      });
+
+      // On closing, move the carousel underneath to the image you ended on
+      modalEl.addEventListener('hide.bs.modal', function () {
+        var img = group[index];
+        var carousel = img && img.closest('.case-carousel');
+        if (!carousel) return;
+        var items = Array.prototype.slice.call(carousel.querySelectorAll('.carousel-item'));
+        var slide = items.indexOf(img.closest('.carousel-item'));
+        if (slide > -1) bootstrap.Carousel.getOrCreateInstance(carousel).to(slide);
       });
 
       // Clear the image after closing so the old one doesn't flash next time

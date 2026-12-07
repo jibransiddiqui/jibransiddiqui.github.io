@@ -472,6 +472,51 @@
       display: none;
     }
 
+    /* Product logo and name laid over a cover image, middle-left,
+       on a soft scrim so it reads over the busy screens */
+    .cover-brand {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 1.6vw, 22px);
+      padding-left: clamp(78px, 9%, 120px);   /* clear of the prev arrow */
+      background: linear-gradient(90deg, rgba(14, 18, 26, 0.88) 0%, rgba(14, 18, 26, 0.6) 32%, rgba(14, 18, 26, 0) 62%);
+      pointer-events: none;
+    }
+
+    .cover-brand svg {
+      width: clamp(44px, 6.5vw, 84px);
+      height: auto;
+      flex: none;
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.5));
+    }
+
+    .cover-brand span {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 500;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #F3F5F8;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Variant for light covers: pale scrim, dark name */
+    .cover-brand.on-light {
+      background: linear-gradient(90deg, rgba(243, 245, 249, 0.94) 0%, rgba(243, 245, 249, 0.7) 32%, rgba(243, 245, 249, 0) 62%);
+    }
+
+    .cover-brand.on-light svg {
+      filter: drop-shadow(0 6px 14px rgba(238, 94, 42, 0.35));
+    }
+
+    .cover-brand.on-light span {
+      font-weight: 600;
+      color: #151A24;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.6);
+    }
+
     /* Round arrow buttons */
     .case-carousel .carousel-control-prev,
     .case-carousel .carousel-control-next {
@@ -1163,6 +1208,14 @@
                   <div class="case-slide cover-slide">
                     <img src="images/dataly/dataly-angled.jpg" width="2400" height="1808"
                          alt="Angled close-up of Dataly screens on a dark slate background: the desktop dashboard with the investment curve and dataset rates, the database view, and the mobile dashboard and database screens">
+                    <div class="cover-brand" aria-hidden="true">
+                      <svg viewBox="0 0 32 32" fill="none" stroke="#42E6AC" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+                        <path d="M16 2.5 27.5 9v14L16 29.5 4.5 23V9z"/>
+                        <path d="M4.5 9 16 15.5 27.5 9"/>
+                        <path d="M4.5 16 16 22.5 27.5 16"/>
+                      </svg>
+                      <span>dataly</span>
+                    </div>
                   </div>
                 </div>
 
@@ -1249,9 +1302,9 @@
             <div class="feature-body">
               <div class="feature-text">
                 <div class="eyebrow">Case study · UI/UX · Concept proposal</div>
-                <h3 class="feature-title">Dataly</h3>
+                <h3 class="feature-title">Finance Analytics Dashboard</h3>
                 <p class="feature-desc">
-                  A finance dashboard that makes large data sets readable at a glance, with an
+                  Makes large data sets readable at a glance, with an
                   overview, dataset browser, alerts inbox and chat assistant, on desktop and mobile.
                 </p>
               </div>

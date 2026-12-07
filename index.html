@@ -384,7 +384,8 @@
     /* Each carousel sets --case-bg to match its project's UI background */
     .case-carousel {
       --case-bg: #0E121A;       /* default: the Dataly UI background */
-      background: var(--case-bg);
+      --stage-bg: #252C3A;      /* lighter backdrop behind the screens, so dark UIs stand out */
+      background: var(--stage-bg);
       border-bottom: 1px solid var(--card-border);
     }
 
@@ -396,7 +397,7 @@
       gap: 40px;
       padding: 32px 88px 56px;  /* room for the arrows and the dots */
       box-sizing: border-box;
-      background: var(--case-bg);
+      background: var(--stage-bg);
     }
 
     /* Slide animation: a smoother, slightly longer slide than Bootstrap's default,
@@ -431,6 +432,7 @@
     /* Cover slide fills the frame edge to edge */
     .case-slide.cover-slide {
       padding: 0;
+      background: var(--case-bg);   /* matches the cover image's own background */
     }
 
     .case-slide.cover-slide img {
@@ -1288,7 +1290,7 @@
           <!-- ---------- Case study: Telestrator ---------- -->
           <article class="panel case">
             <div id="telestrator-carousel" class="carousel slide case-carousel wide-cover" data-bs-interval="false"
-                 style="--case-bg: #0B0E11;"
+                 style="--case-bg: #0B0E11; --stage-bg: #252A31;"
                  aria-roledescription="carousel" aria-label="Telestrator screens">
               <div class="carousel-indicators">
                 <button type="button" data-bs-target="#telestrator-carousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Cover"></button>
@@ -1385,7 +1387,7 @@
           <!-- ---------- Case study: Relay ---------- -->
           <article class="panel case">
             <div id="relay-carousel" class="carousel slide case-carousel wide-cover" data-bs-interval="false"
-                 style="--case-bg: #0A0D14;"
+                 style="--case-bg: #0A0D14; --stage-bg: #242A38;"
                  aria-roledescription="carousel" aria-label="Relay screens">
               <div class="carousel-indicators">
                 <button type="button" data-bs-target="#relay-carousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Cover"></button>

@@ -423,12 +423,6 @@
       }
     }
 
-    /* Carousels with a 16:10 cover: slides take the cover's shape so it is never cropped */
-    .case-carousel.wide-cover .case-slide {
-      height: auto;
-      aspect-ratio: 16 / 10;
-    }
-
     /* Cover slide fills the frame edge to edge */
     .case-slide.cover-slide {
       padding: 0;
@@ -532,16 +526,6 @@
 
       .case-slide img.screen.phone {
         max-width: calc(50% - 8px);
-      }
-
-      /* Small screens: fixed height again, and the wide cover fits inside it */
-      .case-carousel.wide-cover .case-slide {
-        height: 340px;
-        aspect-ratio: auto;
-      }
-
-      .case-carousel.wide-cover .cover-slide img {
-        object-fit: contain;
       }
 
       .case-slide-label {
@@ -1289,7 +1273,7 @@
 
           <!-- ---------- Case study: Telestrator ---------- -->
           <article class="panel case">
-            <div id="telestrator-carousel" class="carousel slide case-carousel wide-cover" data-bs-interval="false"
+            <div id="telestrator-carousel" class="carousel slide case-carousel" data-bs-interval="false"
                  style="--case-bg: #0B0E11; --stage-bg: #252A31;"
                  aria-roledescription="carousel" aria-label="Telestrator screens">
               <div class="carousel-indicators">
@@ -1303,9 +1287,9 @@
               <div class="carousel-inner">
                 <div class="carousel-item active">
                   <div class="case-slide cover-slide">
-                    <img src="images/telestrator/telestrator-cover.jpg" width="1920" height="1200"
+                    <img src="images/telestrator/telestrator-angled.jpg" width="2400" height="1808"
                          loading="lazy"
-                         alt="Telestrator cover: 'Draw the play. Live, on air.' beside angled desktop and tablet screens of a football pitch with drawn arrows, passing lanes and player highlights">
+                         alt="Angled close-up of Telestrator screens over a yellow background: the desktop draw view with a run arrow, passing lane and spotlight on a football pitch, the track view, and the UI kit with tool buttons, stroke palette and player tokens">
                   </div>
                 </div>
 
@@ -1358,7 +1342,7 @@
 
             <div class="feature-body">
               <div class="feature-text">
-                <div class="eyebrow">UI/UX · Broadcast tool · Concept</div>
+                <div class="eyebrow">Case study · UI/UX · Concept proposal</div>
                 <h3 class="feature-title">Telestrator</h3>
                 <p class="feature-desc">
                   A live telestration tool for sports broadcasts: draw runs and passing lanes,
@@ -1386,7 +1370,7 @@
 
           <!-- ---------- Case study: Relay ---------- -->
           <article class="panel case">
-            <div id="relay-carousel" class="carousel slide case-carousel wide-cover" data-bs-interval="false"
+            <div id="relay-carousel" class="carousel slide case-carousel" data-bs-interval="false"
                  style="--case-bg: #0A0D14; --stage-bg: #242A38;"
                  aria-roledescription="carousel" aria-label="Relay screens">
               <div class="carousel-indicators">
@@ -1400,9 +1384,9 @@
               <div class="carousel-inner">
                 <div class="carousel-item active">
                   <div class="case-slide cover-slide">
-                    <img src="images/relay/relay-cover.jpg" width="1920" height="1200"
+                    <img src="images/relay/relay-angled.jpg" width="2400" height="1808"
                          loading="lazy"
-                         alt="Relay cover: 'Every feed, one console.' beside the Relay home dashboard, a failed job detail screen and the on-call phone app">
+                         alt="Angled close-up of Relay screens over an orange background: the home dashboard with apps, devices, imports and the jobs table, a failed remote feed job detail, the scheduler and the on-call phone app">
                   </div>
                 </div>
 
@@ -1458,7 +1442,7 @@
 
             <div class="feature-body">
               <div class="feature-text">
-                <div class="eyebrow">UI/UX · Web app · Concept</div>
+                <div class="eyebrow">Case study · UI/UX · Concept proposal</div>
                 <h3 class="feature-title">Relay</h3>
                 <p class="feature-desc">
                   A broadcast operations console for jobs, devices and scheduling, with an

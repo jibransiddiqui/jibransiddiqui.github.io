@@ -731,7 +731,7 @@
       .case-slide {
         height: 340px;
         gap: 16px;
-        padding: 20px 56px 48px;
+        padding: 20px 40px 44px;
       }
 
       .case-slide img.screen.phone {
@@ -742,11 +742,24 @@
         display: none;
       }
 
+      /* Phones: you can swipe, so the arrows shrink and step back */
       .case-carousel .carousel-control-prev,
       .case-carousel .carousel-control-next {
-        width: 36px;
-        height: 36px;
-        margin: 0 10px;
+        width: 28px;
+        height: 28px;
+        margin: 0 6px;
+        background: rgba(14, 18, 26, 0.5);
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+
+      .case-carousel .carousel-control-prev-icon,
+      .case-carousel .carousel-control-next-icon {
+        width: 12px;
+        height: 12px;
+      }
+
+      .case-carousel .carousel-indicators {
+        margin-bottom: 14px;
       }
     }
 
@@ -1372,6 +1385,23 @@
       font-size: 12px;
       letter-spacing: 0.08em;
       color: rgba(215, 218, 227, 0.7);
+    }
+
+    /* Phones: you can swipe, so the arrows shrink and step back */
+    @media (max-width: 767.98px) {
+      .viewer-nav {
+        width: 32px;
+        height: 32px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .viewer-nav svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .viewer-prev { left: 6px; }
+      .viewer-next { right: 6px; }
     }
 
     /* keep the image clear of the arrows on wider screens */
@@ -2130,6 +2160,11 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
   <script>
+    // Start the case-study carousels now, so swiping works before any arrow is tapped
+    document.querySelectorAll('.case-carousel').forEach(function (el) {
+      bootstrap.Carousel.getOrCreateInstance(el, { touch: true });
+    });
+
     // Click (or press Enter on) any project image to open it full size.
     (function () {
       var selector = '.tile-media img, .feature-pane img, .case-slide img';
@@ -2200,9 +2235,28 @@
       prevBtn.addEventListener('click', function () { step(-1); });
       nextBtn.addEventListener('click', function () { step(1); });
 
+      // A swipe across a carousel shouldn't also count as a tap that opens the viewer
+      var downX = 0, downY = 0;
+      document.addEventListener('pointerdown', function (e) { downX = e.clientX; downY = e.clientY; }, true);
+
       document.addEventListener('click', function (e) {
         var img = e.target.closest && e.target.closest(selector);
-        if (img) open(img);
+        if (!img) return;
+        if (Math.abs(e.clientX - downX) > 10 || Math.abs(e.clientY - downY) > 10) return;
+        open(img);
+      });
+
+      // Swipe left or right in the full-size viewer to step through images
+      var sx = null, sy = 0;
+      modalEl.addEventListener('touchstart', function (e) {
+        if (e.touches.length !== 1) { sx = null; return; }
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      }, { passive: true });
+      modalEl.addEventListener('touchend', function (e) {
+        if (sx === null) return;
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        sx = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
       });
 
       document.addEventListener('keydown', function (e) {

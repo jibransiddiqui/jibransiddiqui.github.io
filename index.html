@@ -545,8 +545,10 @@
       position: absolute;
       left: 24px;
       bottom: 18px;
-      font-size: 0.8rem;
-      letter-spacing: 0.02em;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: rgba(255, 255, 255, 0.72);
       pointer-events: none;
     }
@@ -679,33 +681,72 @@
       }
     }
 
-    /* Round arrow buttons */
+    /* Round arrow buttons: one look for the case-study carousels and the image viewer.
+       --btn-size sets the circle, --icon-size the chevron (both smaller on phones). */
     .case-carousel .carousel-control-prev,
-    .case-carousel .carousel-control-next {
-      width: 44px;
-      height: 44px;
-      top: 50%;
-      bottom: auto;
-      transform: translateY(-50%);
-      margin: 0 20px;
+    .case-carousel .carousel-control-next,
+    .viewer-nav,
+    .viewer-close {
+      --btn-size: 44px;
+      --icon-size: 18px;
+      width: var(--btn-size);
+      height: var(--btn-size);
+      padding: 0;
       border-radius: 50%;
       background: rgba(14, 18, 26, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
       opacity: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transition: background 0.2s ease;
+    }
+
+    .case-carousel .carousel-control-prev svg,
+    .case-carousel .carousel-control-next svg,
+    .viewer-nav svg,
+    .viewer-close svg {
+      display: block;
+      width: var(--icon-size);
+      height: var(--icon-size);
     }
 
     .case-carousel .carousel-control-prev:hover,
     .case-carousel .carousel-control-next:hover,
     .case-carousel .carousel-control-prev:focus-visible,
-    .case-carousel .carousel-control-next:focus-visible {
+    .case-carousel .carousel-control-next:focus-visible,
+    .viewer-nav:hover,
+    .viewer-nav:focus-visible,
+    .viewer-close:hover,
+    .viewer-close:focus-visible {
       background: rgba(14, 18, 26, 0.95);
     }
 
-    .case-carousel .carousel-control-prev-icon,
-    .case-carousel .carousel-control-next-icon {
-      width: 18px;
-      height: 18px;
+    .case-carousel .carousel-control-prev,
+    .case-carousel .carousel-control-next {
+      top: 50%;
+      bottom: auto;
+      transform: translateY(-50%);
+      margin: 0 20px;
+    }
+
+    /* Phones: you can swipe, so every arrow and the close button shrink and step back */
+    @media (max-width: 767.98px) {
+      .case-carousel .carousel-control-prev,
+      .case-carousel .carousel-control-next,
+      .viewer-nav,
+      .viewer-close {
+        --btn-size: 32px;
+        --icon-size: 14px;
+        background: rgba(14, 18, 26, 0.5);
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+
+      .case-carousel .carousel-control-prev,
+      .case-carousel .carousel-control-next {
+        margin: 0 6px;
+      }
     }
 
     /* Small round dots */
@@ -740,22 +781,6 @@
 
       .case-slide-label {
         display: none;
-      }
-
-      /* Phones: you can swipe, so the arrows shrink and step back */
-      .case-carousel .carousel-control-prev,
-      .case-carousel .carousel-control-next {
-        width: 28px;
-        height: 28px;
-        margin: 0 6px;
-        background: rgba(14, 18, 26, 0.5);
-        border-color: rgba(255, 255, 255, 0.12);
-      }
-
-      .case-carousel .carousel-control-prev-icon,
-      .case-carousel .carousel-control-next-icon {
-        width: 12px;
-        height: 12px;
       }
 
       .case-carousel .carousel-indicators {
@@ -860,27 +885,12 @@
     }
 
 
-    .tile-body {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      flex: 1;
-    }
-
     .tile-title {
       font-family: var(--font-display);
       font-weight: 600;
       font-size: 28px;
       line-height: 1.1;
       letter-spacing: -0.025em;
-    }
-
-
-    .tile .meta {
-      margin-top: auto;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
     }
 
 
@@ -1327,26 +1337,7 @@
       position: fixed;
       top: 16px;
       right: 16px;
-      width: 44px;
-      height: 44px;
-      border: 0;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       z-index: 1;
-    }
-
-    .viewer-close svg {
-      display: block;
-    }
-
-    .viewer-close:hover,
-    .viewer-close:focus-visible {
-      background: rgba(255, 255, 255, 0.25);
     }
 
     /* Previous / next arrows in the viewer, shown when the image has neighbours */
@@ -1354,18 +1345,7 @@
       position: fixed;
       top: 50%;
       transform: translateY(-50%);
-      width: 52px;
-      height: 52px;
-      border: 0;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       z-index: 1;
-      transition: background 0.2s ease;
     }
 
     .viewer-nav[hidden] {
@@ -1375,9 +1355,10 @@
     .viewer-prev { left: 16px; }
     .viewer-next { right: 16px; }
 
-    .viewer-nav:hover,
-    .viewer-nav:focus-visible {
-      background: rgba(255, 255, 255, 0.25);
+    @media (max-width: 767.98px) {
+      .viewer-prev { left: 6px; }
+      .viewer-next { right: 6px; }
+      .viewer-close { top: 10px; right: 10px; }
     }
 
     .viewer-count {
@@ -1385,23 +1366,6 @@
       font-size: 12px;
       letter-spacing: 0.08em;
       color: rgba(215, 218, 227, 0.7);
-    }
-
-    /* Phones: you can swipe, so the arrows shrink and step back */
-    @media (max-width: 767.98px) {
-      .viewer-nav {
-        width: 32px;
-        height: 32px;
-        background: rgba(255, 255, 255, 0.08);
-      }
-
-      .viewer-nav svg {
-        width: 14px;
-        height: 14px;
-      }
-
-      .viewer-prev { left: 6px; }
-      .viewer-next { right: 6px; }
     }
 
     /* keep the image clear of the arrows on wider screens */
@@ -1650,11 +1614,11 @@
               </div>
 
               <button class="carousel-control-prev" type="button" data-bs-target="#dataly-carousel" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
                 <span class="visually-hidden">Previous screen</span>
               </button>
               <button class="carousel-control-next" type="button" data-bs-target="#dataly-carousel" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
                 <span class="visually-hidden">Next screen</span>
               </button>
             </div>
@@ -1772,11 +1736,11 @@
               </div>
 
               <button class="carousel-control-prev" type="button" data-bs-target="#relay-carousel" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
                 <span class="visually-hidden">Previous screen</span>
               </button>
               <button class="carousel-control-next" type="button" data-bs-target="#relay-carousel" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
                 <span class="visually-hidden">Next screen</span>
               </button>
             </div>
@@ -1829,23 +1793,13 @@
             <div class="feature-media">
               <div class="feature-pane pane-narrow brand-pane" style="background: linear-gradient(135deg, #F7EFE9, #E6D3C6)">
                 <div class="brand-info">
-                <div class="eyebrow">Featured · Brand identity</div>
-                <h3 class="feature-title">Valespring Cosmetic Surgery Institute</h3>
-
-              <div class="meta">
-                <div>
-                  <div class="meta-label">Deliverable</div>
-                  <div>Logo</div>
-                </div>
-                <div>
-                  <div class="meta-label">Type</div>
-                  <div>Freelance</div>
-                </div>
-                <div>
-                  <div class="meta-label">Location</div>
-                  <div>Richmond Hill, ON</div>
-                </div>
-              </div>
+                  <div class="eyebrow">Featured · Brand identity</div>
+                  <h3 class="feature-title">Valespring Cosmetic Surgery Institute</h3>
+                  <div class="meta">
+                    <div><div class="meta-label">Deliverable</div><div>Logo</div></div>
+                    <div><div class="meta-label">Type</div><div>Freelance</div></div>
+                    <div><div class="meta-label">Location</div><div>Richmond Hill, ON</div></div>
+                  </div>
                 </div>
                 <img class="contain"
                      src="images/valespring-primary.png" width="612" height="360"

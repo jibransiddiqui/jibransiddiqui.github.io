@@ -571,6 +571,203 @@
       display: none;
     }
 
+    /* ---------- Annotated screens ----------
+       A screen (or two phones) with numbered highlight boxes, beside notes that
+       explain the design. Box positions are % of the image: --x --y --w --h.
+       Hovering or tapping a note lights up its box. */
+    .case-carousel {
+      --note-accent: #42E6AC;                  /* Dataly green; Relay sets orange */
+      --note-accent-soft: rgba(66, 230, 172, 0.14);
+    }
+
+    .case-slide.annotated {
+      --shot-h: 512px;
+      gap: 36px;
+      padding: 40px 84px 48px;
+    }
+
+    .shots {
+      flex: 0 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .shot {
+      position: relative;
+      flex: 0 1 auto;
+      min-width: 0;
+      line-height: 0;
+    }
+
+    .case-slide.annotated .shot img.screen {
+      max-width: 100%;
+      max-height: var(--shot-h);
+    }
+
+    .hot {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--w);
+      height: var(--h);
+      border: 2px solid var(--note-accent);
+      border-radius: 8px;
+      background: var(--note-accent-soft);
+      pointer-events: none;
+      transition: opacity 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* The number, pinned to the box's top-left corner */
+    .hot::before,
+    .notes-list li::before {
+      content: attr(data-n);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--note-accent);
+      color: #0E121A;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 24px;
+      text-align: center;
+      flex: none;
+    }
+
+    .hot::before {
+      position: absolute;
+      left: -12px;
+      top: -12px;
+      box-shadow: 0 0 0 3px rgba(14, 18, 26, 0.55);
+    }
+
+    .annotated.has-active .hot { opacity: 0.25; }
+    .annotated.has-active .hot.is-active {
+      opacity: 1;
+      box-shadow: 0 0 0 4px var(--note-accent-soft), 0 0 24px var(--note-accent-soft);
+    }
+
+    .notes {
+      flex: 0 0 290px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      color: #E6E9EF;
+    }
+
+    .notes-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .notes-head .eyebrow {
+      color: rgba(230, 233, 239, 0.55);
+      font-size: 11px;
+    }
+
+    .notes-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 22px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .notes-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .notes-list li {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      column-gap: 12px;
+      padding: 10px;
+      margin: 0 -10px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: rgba(230, 233, 239, 0.72);
+      cursor: default;
+      transition: background 0.2s ease;
+    }
+
+    .notes-list li.is-active {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .notes-list li::before { grid-row: 1 / span 2; }
+    .notes-list li > * { grid-column: 2; }
+
+    .notes-list strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* Narrower screens: notes go under the screen and the slide grows to fit */
+    @media (max-width: 991.98px) {
+      .case-slide.annotated {
+        --shot-h: 340px;
+        height: auto;
+        flex-direction: column;
+        gap: 24px;
+        padding: 28px 72px 52px;
+      }
+
+      .notes {
+        flex: none;
+        width: 100%;
+        max-width: 560px;
+      }
+
+      /* keep the arrows level with the screen, not the middle of the notes */
+      .case .case-carousel .carousel-control-prev,
+      .case .case-carousel .carousel-control-next {
+        top: 198px;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .case-slide.annotated {
+        --shot-h: 260px;
+        gap: 18px;
+        padding: 20px 20px 48px;
+      }
+
+      .shots { gap: 14px; }
+
+      .hot::before {
+        width: 20px;
+        height: 20px;
+        left: -10px;
+        top: -10px;
+        font-size: 11px;
+        line-height: 20px;
+      }
+
+      .notes-title { font-size: 19px; }
+      .notes-list li { font-size: 13px; }
+      .notes-list strong { font-size: 14px; }
+
+      .case .case-carousel .carousel-control-prev,
+      .case .case-carousel .carousel-control-next {
+        top: 150px;
+      }
+    }
     /* Product logo and name laid over a cover image, middle-left,
        on a soft scrim so it reads over the busy screens */
     .cover-brand {
@@ -1569,71 +1766,194 @@
                 </div>
 
                 <div class="carousel-item">
-                  <div class="case-slide">
-                    <img class="screen" src="images/dataly/dataly-desktop-overview.png" width="1440" height="1080"
-                         loading="lazy" decoding="async"
-                         alt="Dataly desktop dashboard overview: sidebar navigation, Quarter, Annual and Investment differential cards, an Investment curve comparing incoming and outgoing, and a Dataset rates table">
-                    <span class="case-slide-label">Desktop · Overview</span>
+                  <div class="case-slide annotated">
+                    <div class="shots">
+                      <div class="shot">
+                        <img class="screen" src="images/dataly/dataly-desktop-overview.png" width="1440" height="1080"
+                             loading="lazy" decoding="async"
+                             alt="Dataly desktop dashboard overview: sidebar navigation, Quarter, Annual and Investment differential cards, an Investment curve comparing incoming and outgoing, and a Dataset rates table">
+                        <span class="hot" data-n="1" style="--x:17.8%; --y:18.1%; --w:80%; --h:14.8%" aria-hidden="true"></span>
+                        <span class="hot" data-n="2" style="--x:84.4%; --y:36.6%; --w:12.2%; --h:4.6%" aria-hidden="true"></span>
+                        <span class="hot" data-n="3" style="--x:43.6%; --y:72.5%; --w:15.4%; --h:19.2%" aria-hidden="true"></span>
+                      </div>
+                    </div>
+                    <div class="notes">
+                      <div class="notes-head">
+                        <div class="eyebrow">Desktop · Overview</div>
+                        <h4 class="notes-title">Checking overall performance</h4>
+                      </div>
+                      <ol class="notes-list">
+                        <li data-n="1"><strong>Totals with trends</strong> <span>Three totals, each with a trend chip and labelled CAD, show the current position and its direction.</span></li>
+                        <li data-n="2"><strong>Range on the chart</strong> <span>The 1M to All buttons sit on the chart they filter.</span></li>
+                        <li data-n="3"><strong>Inline rate bars</strong> <span>Each rate has a bar beside it for quick comparison. Green and red are used only for returns going up or down.</span></li>
+                      </ol>
+                    </div>
                   </div>
                 </div>
 
                 <div class="carousel-item">
-                  <div class="case-slide">
-                    <img class="screen" src="images/dataly/dataly-desktop-database.png" width="1440" height="1080"
-                         loading="lazy" decoding="async"
-                         alt="Dataly desktop Database screen: summary of positive and negative returns, a filterable dataset list, and a details panel comparing rates across all six datasets">
-                    <span class="case-slide-label">Desktop · Database</span>
+                  <div class="case-slide annotated">
+                    <div class="shots">
+                      <div class="shot">
+                        <img class="screen" src="images/dataly/dataly-desktop-database.png" width="1440" height="1080"
+                             loading="lazy" decoding="async"
+                             alt="Dataly desktop Database screen: summary of positive and negative returns, a filterable dataset list, and a details panel comparing rates across all six datasets">
+                        <span class="hot" data-n="1" style="--x:18.8%; --y:31.4%; --w:21.4%; --h:5.1%" aria-hidden="true"></span>
+                        <span class="hot" data-n="2" style="--x:70%; --y:31%; --w:27.8%; --h:27%" aria-hidden="true"></span>
+                        <span class="hot" data-n="3" style="--x:71.2%; --y:60.6%; --w:25.4%; --h:27.4%" aria-hidden="true"></span>
+                      </div>
+                    </div>
+                    <div class="notes">
+                      <div class="notes-head">
+                        <div class="eyebrow">Desktop · Database</div>
+                        <h4 class="notes-title">Browsing and comparing datasets</h4>
+                      </div>
+                      <ol class="notes-list">
+                        <li data-n="1"><strong>Filter counts</strong> <span>Each tab shows how many datasets it holds: All 6, Positive 3, Negative 3.</span></li>
+                        <li data-n="2"><strong>Details beside the list</strong> <span>Selecting a dataset opens its rate and return in a side panel, so the list stays in view.</span></li>
+                        <li data-n="3"><strong>Comparison chart</strong> <span>All rates are charted together, with the selected dataset in green.</span></li>
+                      </ol>
+                    </div>
                   </div>
                 </div>
 
                 <div class="carousel-item">
-                  <div class="case-slide">
-                    <img class="screen" src="images/dataly/dataly-desktop-messages.png" width="1440" height="1080"
-                         loading="lazy" decoding="async"
-                         alt="Dataly desktop Messages screen: an inbox of alerts and team updates beside an open alert that Data Set 4 dropped below -50%, with key figures and a return trend chart">
-                    <span class="case-slide-label">Desktop · Messages</span>
+                  <div class="case-slide annotated">
+                    <div class="shots">
+                      <div class="shot">
+                        <img class="screen" src="images/dataly/dataly-desktop-messages.png" width="1440" height="1080"
+                             loading="lazy" decoding="async"
+                             alt="Dataly desktop Messages screen: an inbox of alerts and team updates beside an open alert that Data Set 4 dropped below -50%, with key figures and a return trend chart">
+                        <span class="hot" data-n="1" style="--x:18.9%; --y:28.5%; --w:25.6%; --h:7.4%" aria-hidden="true"></span>
+                        <span class="hot" data-n="2" style="--x:48.6%; --y:27.4%; --w:47.6%; --h:20.6%" aria-hidden="true"></span>
+                        <span class="hot" data-n="3" style="--x:48.6%; --y:66.4%; --w:21.4%; --h:5.2%" aria-hidden="true"></span>
+                      </div>
+                    </div>
+                    <div class="notes">
+                      <div class="notes-head">
+                        <div class="eyebrow">Desktop · Messages</div>
+                        <h4 class="notes-title">Reading and acting on alerts</h4>
+                      </div>
+                      <ol class="notes-list">
+                        <li data-n="1"><strong>Unread markers</strong> <span>Unread messages have a dot, and the newest alert is highlighted at the top.</span></li>
+                        <li data-n="2"><strong>Summary, then figures</strong> <span>One sentence says what happened, followed by the four figures behind it.</span></li>
+                        <li data-n="3"><strong>Actions in the alert</strong> <span>View dataset and Adjust alert threshold sit inside the alert itself.</span></li>
+                      </ol>
+                    </div>
                   </div>
                 </div>
 
                 <div class="carousel-item">
-                  <div class="case-slide">
-                    <img class="screen" src="images/dataly/dataly-desktop-chat.png" width="1440" height="1080"
-                         loading="lazy" decoding="async"
-                         alt="Dataly desktop Chat screen: recent conversations beside an assistant answer ranking datasets by May return with a bar chart and suggested follow-ups">
-                    <span class="case-slide-label">Desktop · Chat</span>
+                  <div class="case-slide annotated">
+                    <div class="shots">
+                      <div class="shot">
+                        <img class="screen" src="images/dataly/dataly-desktop-chat.png" width="1440" height="1080"
+                             loading="lazy" decoding="async"
+                             alt="Dataly desktop Chat screen: recent conversations beside an assistant answer ranking datasets by May return with a bar chart and suggested follow-ups">
+                        <span class="hot" data-n="1" style="--x:85.6%; --y:19.8%; --w:10.6%; --h:3.6%" aria-hidden="true"></span>
+                        <span class="hot" data-n="2" style="--x:45%; --y:36.6%; --w:50.9%; --h:19.9%" aria-hidden="true"></span>
+                        <span class="hot" data-n="3" style="--x:44.8%; --y:57%; --w:28.8%; --h:4.2%" aria-hidden="true"></span>
+                      </div>
+                    </div>
+                    <div class="notes">
+                      <div class="notes-head">
+                        <div class="eyebrow">Desktop · Chat</div>
+                        <h4 class="notes-title">Asking questions about the data</h4>
+                      </div>
+                      <ol class="notes-list">
+                        <li data-n="1"><strong>Scope tag</strong> <span>Shows which data the answer used: six datasets, May 2020.</span></li>
+                        <li data-n="2"><strong>Answers as charts</strong> <span>Results come back as a sorted chart in the same colours as the rest of the app.</span></li>
+                        <li data-n="3"><strong>Suggested follow-ups</strong> <span>Next questions are one tap away, and a note under the input reminds people to check key numbers.</span></li>
+                      </ol>
+                    </div>
                   </div>
                 </div>
 
                 <div class="carousel-item">
-                  <div class="case-slide">
-                    <img class="screen" src="images/dataly/dataly-desktop-account.png" width="1440" height="1080"
-                         loading="lazy" decoding="async"
-                         alt="Dataly desktop Account screen: profile summary, workspace storage, profile fields, notification toggles and security settings">
-                    <span class="case-slide-label">Desktop · Account</span>
+                  <div class="case-slide annotated">
+                    <div class="shots">
+                      <div class="shot">
+                        <img class="screen" src="images/dataly/dataly-desktop-account.png" width="1440" height="1080"
+                             loading="lazy" decoding="async"
+                             alt="Dataly desktop Account screen: profile summary, workspace storage, profile fields, notification toggles and security settings">
+                        <span class="hot" data-n="1" style="--x:44.5%; --y:33.2%; --w:51.6%; --h:6.8%" aria-hidden="true"></span>
+                        <span class="hot" data-n="2" style="--x:44.5%; --y:49.6%; --w:51.6%; --h:20.2%" aria-hidden="true"></span>
+                        <span class="hot" data-n="3" style="--x:17.6%; --y:58.6%; --w:23.9%; --h:14.2%" aria-hidden="true"></span>
+                      </div>
+                    </div>
+                    <div class="notes">
+                      <div class="notes-head">
+                        <div class="eyebrow">Desktop · Account</div>
+                        <h4 class="notes-title">Managing account and preferences</h4>
+                      </div>
+                      <ol class="notes-list">
+                        <li data-n="1"><strong>Regional settings together</strong> <span>Currency, time zone and date format sit side by side, since together they control how numbers and dates are shown.</span></li>
+                        <li data-n="2"><strong>Notification triggers</strong> <span>Each toggle states when it fires, such as a return moving more than 20%.</span></li>
+                        <li data-n="3"><strong>Delete set apart</strong> <span>Delete workspace sits in its own red-tinted card, away from everyday settings.</span></li>
+                      </ol>
+                    </div>
                   </div>
                 </div>
 
                 <div class="carousel-item">
-                  <div class="case-slide">
-                    <img class="screen phone" src="images/dataly/dataly-mobile-overview.png" width="390" height="1416"
-                         loading="lazy" decoding="async"
-                         alt="Dataly mobile dashboard: Quarter and Annual cards, the Investment curve, and dataset rates with bottom tab navigation">
-                    <img class="screen phone" src="images/dataly/dataly-mobile-database.png" width="390" height="1237"
-                         loading="lazy" decoding="async"
-                         alt="Dataly mobile Database screen: search, All, Positive and Negative filters, and a card for each dataset's rate, return and update date">
-                    <span class="case-slide-label">Mobile · Overview and Database</span>
+                  <div class="case-slide annotated">
+                    <div class="shots">
+                      <div class="shot">
+                        <img class="screen phone" src="images/dataly/dataly-mobile-overview.png" width="390" height="1416"
+                             loading="lazy" decoding="async"
+                             alt="Dataly mobile dashboard: Quarter and Annual cards, the Investment curve, and dataset rates with bottom tab navigation">
+                        <span class="hot" data-n="1" style="--x:1.5%; --y:92.6%; --w:97%; --h:5%" aria-hidden="true"></span>
+                        <span class="hot" data-n="2" style="--x:5%; --y:56.4%; --w:90%; --h:30.5%" aria-hidden="true"></span>
+                      </div>
+                      <div class="shot">
+                        <img class="screen phone" src="images/dataly/dataly-mobile-database.png" width="390" height="1237"
+                             loading="lazy" decoding="async"
+                             alt="Dataly mobile Database screen: search, All, Positive and Negative filters, and a card for each dataset's rate, return and update date">
+                        <span class="hot" data-n="3" style="--x:4.5%; --y:16.6%; --w:91%; --h:9%" aria-hidden="true"></span>
+                      </div>
+                    </div>
+                    <div class="notes">
+                      <div class="notes-head">
+                        <div class="eyebrow">Mobile · Overview and Database</div>
+                        <h4 class="notes-title">Overview and database on mobile</h4>
+                      </div>
+                      <ol class="notes-list">
+                        <li data-n="1"><strong>Bottom tab bar</strong> <span>The sidebar becomes a bottom tab bar with the same five sections, within thumb reach.</span></li>
+                        <li data-n="2"><strong>Stacked rows</strong> <span>Each table row becomes two lines: name and return, then rate bar and date.</span></li>
+                        <li data-n="3"><strong>Search and filters up top</strong> <span>Search and the All, Positive and Negative filters run full width at the top.</span></li>
+                      </ol>
+                    </div>
                   </div>
                 </div>
 
                 <div class="carousel-item">
-                  <div class="case-slide">
-                    <img class="screen phone" src="images/dataly/dataly-mobile-messages.png" width="390" height="1000"
-                         loading="lazy" decoding="async"
-                         alt="Dataly mobile Messages screen: a highlighted alert for Data Set 4 with quick actions, above a list of earlier messages">
-                    <img class="screen phone" src="images/dataly/dataly-mobile-chat.png" width="390" height="970"
-                         loading="lazy" decoding="async"
-                         alt="Dataly mobile Chat screen: the assistant ranking May returns with inline bars, suggested follow-ups and a question field">
-                    <span class="case-slide-label">Mobile · Messages and Chat</span>
+                  <div class="case-slide annotated">
+                    <div class="shots">
+                      <div class="shot">
+                        <img class="screen phone" src="images/dataly/dataly-mobile-messages.png" width="390" height="1000"
+                             loading="lazy" decoding="async"
+                             alt="Dataly mobile Messages screen: a highlighted alert for Data Set 4 with quick actions, above a list of earlier messages">
+                        <span class="hot" data-n="1" style="--x:4.5%; --y:24.6%; --w:91%; --h:20.4%" aria-hidden="true"></span>
+                      </div>
+                      <div class="shot">
+                        <img class="screen phone" src="images/dataly/dataly-mobile-chat.png" width="390" height="970"
+                             loading="lazy" decoding="async"
+                             alt="Dataly mobile Chat screen: the assistant ranking May returns with inline bars, suggested follow-ups and a question field">
+                        <span class="hot" data-n="2" style="--x:4.5%; --y:20.4%; --w:45.5%; --h:3.6%" aria-hidden="true"></span>
+                        <span class="hot" data-n="3" style="--x:4.5%; --y:59.8%; --w:91%; --h:19.4%" aria-hidden="true"></span>
+                      </div>
+                    </div>
+                    <div class="notes">
+                      <div class="notes-head">
+                        <div class="eyebrow">Mobile · Messages and Chat</div>
+                        <h4 class="notes-title">Messages and chat on mobile</h4>
+                      </div>
+                      <ol class="notes-list">
+                        <li data-n="1"><strong>Pinned alert</strong> <span>The urgent alert is pinned as a card with its actions. Other messages follow in a compact list.</span></li>
+                        <li data-n="2"><strong>Scope tag</strong> <span>The same scope tag as on desktop shows which data an answer uses.</span></li>
+                        <li data-n="3"><strong>Typing indicator</strong> <span>A tapped suggestion is posted as your message, and an indicator shows the assistant is working.</span></li>
+                      </ol>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1679,7 +1999,7 @@
           <!-- ---------- Case study: Relay ---------- -->
           <article class="panel case has-cover-info">
             <div id="relay-carousel" class="carousel slide case-carousel" data-bs-interval="false"
-                 style="--case-bg: #0A0D14; --stage-bg: #242A38;"
+                 style="--case-bg: #0A0D14; --stage-bg: #242A38; --note-accent: #FF7A45; --note-accent-soft: rgba(255, 122, 69, 0.16);"
                  aria-roledescription="carousel" aria-label="Relay screens">
               <div class="carousel-indicators">
                 <button type="button" data-bs-target="#relay-carousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Cover"></button>
@@ -1721,41 +2041,111 @@
                 </div>
 
                 <div class="carousel-item">
-                  <div class="case-slide">
-                    <img class="screen" src="images/relay/relay-home.png" width="1440" height="1024"
-                         loading="lazy" decoding="async"
-                         alt="Relay desktop home: jobs running, queued, devices online and storage cards, an Apps launcher, a Devices list with one encoder offline, Imports folders and a Jobs table with progress bars">
-                    <span class="case-slide-label">Desktop · Home</span>
+                  <div class="case-slide annotated">
+                    <div class="shots">
+                      <div class="shot">
+                        <img class="screen" src="images/relay/relay-home.png" width="1440" height="1024"
+                             loading="lazy" decoding="async"
+                             alt="Relay desktop home: jobs running, queued, devices online and storage cards, an Apps launcher, a Devices list with one encoder offline, Imports folders and a Jobs table with progress bars">
+                        <span class="hot" data-n="1" style="--x:2%; --y:16%; --w:96%; --h:11%" aria-hidden="true"></span>
+                        <span class="hot" data-n="2" style="--x:62.8%; --y:28.2%; --w:35.2%; --h:30%" aria-hidden="true"></span>
+                        <span class="hot" data-n="3" style="--x:72.5%; --y:59.8%; --w:24.8%; --h:4.6%" aria-hidden="true"></span>
+                      </div>
+                    </div>
+                    <div class="notes">
+                      <div class="notes-head">
+                        <div class="eyebrow">Desktop · Home</div>
+                        <h4 class="notes-title">Monitoring jobs and devices</h4>
+                      </div>
+                      <ol class="notes-list">
+                        <li data-n="1"><strong>Counts with sparklines</strong> <span>Each count has a sparkline and a short status note, such as ENC-03 offline in red.</span></li>
+                        <li data-n="2"><strong>Shared status colours</strong> <span>Devices and jobs use the same pills: green online, amber busy, red offline.</span></li>
+                        <li data-n="3"><strong>Filter counts</strong> <span>Job filters show their counts, so a failed job is visible even in a long table.</span></li>
+                      </ol>
+                    </div>
                   </div>
                 </div>
 
                 <div class="carousel-item">
-                  <div class="case-slide">
-                    <img class="screen" src="images/relay/relay-job.png" width="1440" height="1024"
-                         loading="lazy" decoding="async"
-                         alt="Relay desktop job detail: a failed Remote feed job with a signal-lost alert and suggested reroute, a no-signal preview, uptime, bitrate and dropped-frame stats, and the job pipeline">
-                    <span class="case-slide-label">Desktop · Job detail</span>
+                  <div class="case-slide annotated">
+                    <div class="shots">
+                      <div class="shot">
+                        <img class="screen" src="images/relay/relay-job.png" width="1440" height="1024"
+                             loading="lazy" decoding="async"
+                             alt="Relay desktop job detail: a failed Remote feed job with a signal-lost alert and suggested reroute, a no-signal preview, uptime, bitrate and dropped-frame stats, and the job pipeline">
+                        <span class="hot" data-n="1" style="--x:29.4%; --y:18.4%; --w:66.7%; --h:7%" aria-hidden="true"></span>
+                        <span class="hot" data-n="2" style="--x:79%; --y:10.3%; --w:17.2%; --h:5.1%" aria-hidden="true"></span>
+                        <span class="hot" data-n="3" style="--x:29.4%; --y:61.6%; --w:57.6%; --h:10.2%" aria-hidden="true"></span>
+                      </div>
+                    </div>
+                    <div class="notes">
+                      <div class="notes-head">
+                        <div class="eyebrow">Desktop · Job detail</div>
+                        <h4 class="notes-title">Diagnosing a failed job</h4>
+                      </div>
+                      <ol class="notes-list">
+                        <li data-n="1"><strong>Error banner</strong> <span>States what broke, why, and which device has free inputs to take over.</span></li>
+                        <li data-n="2"><strong>Retry and Reroute</strong> <span>Both actions sit beside the title. Retry is primary as the lower-risk option.</span></li>
+                        <li data-n="3"><strong>Pipeline and log</strong> <span>The failed step is marked with its time, and the log below shows the detail.</span></li>
+                      </ol>
+                    </div>
                   </div>
                 </div>
 
                 <div class="carousel-item">
-                  <div class="case-slide">
-                    <img class="screen" src="images/relay/relay-scheduler.png" width="1440" height="1024"
-                         loading="lazy" decoding="async"
-                         alt="Relay desktop Scheduler: a timeline of upcoming broadcast and ingest jobs laid out by device and time">
-                    <span class="case-slide-label">Desktop · Scheduler</span>
+                  <div class="case-slide annotated">
+                    <div class="shots">
+                      <div class="shot">
+                        <img class="screen" src="images/relay/relay-scheduler.png" width="1440" height="1024"
+                             loading="lazy" decoding="async"
+                             alt="Relay desktop Scheduler: a timeline of upcoming broadcast and ingest jobs laid out by device and time">
+                        <span class="hot" data-n="1" style="--x:52.6%; --y:18.2%; --w:4.6%; --h:78.6%" aria-hidden="true"></span>
+                        <span class="hot" data-n="2" style="--x:19.8%; --y:22.2%; --w:61%; --h:7.8%" aria-hidden="true"></span>
+                        <span class="hot" data-n="3" style="--x:2.3%; --y:20%; --w:14%; --h:77%" aria-hidden="true"></span>
+                      </div>
+                    </div>
+                    <div class="notes">
+                      <div class="notes-head">
+                        <div class="eyebrow">Desktop · Scheduler</div>
+                        <h4 class="notes-title">Planning what runs when</h4>
+                      </div>
+                      <ol class="notes-list">
+                        <li data-n="1"><strong>Now line</strong> <span>A red line marks the current time across every row.</span></li>
+                        <li data-n="2"><strong>Status colours</strong> <span>Blocks use the same colours as elsewhere: green live, blue scheduled, grey done, red failed.</span></li>
+                        <li data-n="3"><strong>One row per device</strong> <span>Each row is a device or output, so clashes and gaps show up on the grid.</span></li>
+                      </ol>
+                    </div>
                   </div>
                 </div>
 
                 <div class="carousel-item">
-                  <div class="case-slide">
-                    <img class="screen phone" src="images/relay/relay-mobile-status.png" width="780" height="1688"
-                         loading="lazy" decoding="async"
-                         alt="Relay on-call phone app Status screen: a remote feed failure alert with a one-tap reroute, job and device counts, and the jobs on air now">
-                    <img class="screen phone" src="images/relay/relay-mobile-job.png" width="780" height="1688"
-                         loading="lazy" decoding="async"
-                         alt="Relay on-call phone app job screen: the status, progress and pipeline of a single job with quick actions">
-                    <span class="case-slide-label">Mobile · On-call status and job</span>
+                  <div class="case-slide annotated">
+                    <div class="shots">
+                      <div class="shot">
+                        <img class="screen phone" src="images/relay/relay-mobile-status.png" width="780" height="1688"
+                             loading="lazy" decoding="async"
+                             alt="Relay on-call phone app Status screen: a remote feed failure alert with a one-tap reroute, job and device counts, and the jobs on air now">
+                        <span class="hot" data-n="1" style="--x:3.6%; --y:16.6%; --w:92.8%; --h:20.6%" aria-hidden="true"></span>
+                        <span class="hot" data-n="2" style="--x:3.6%; --y:38.4%; --w:92.8%; --h:11%" aria-hidden="true"></span>
+                      </div>
+                      <div class="shot">
+                        <img class="screen phone" src="images/relay/relay-mobile-job.png" width="780" height="1688"
+                             loading="lazy" decoding="async"
+                             alt="Relay on-call phone app job screen: the status, progress and pipeline of a single job with quick actions">
+                        <span class="hot" data-n="3" style="--x:3.6%; --y:49.4%; --w:92.8%; --h:37%" aria-hidden="true"></span>
+                      </div>
+                    </div>
+                    <div class="notes">
+                      <div class="notes-head">
+                        <div class="eyebrow">Mobile · On-call status and job</div>
+                        <h4 class="notes-title">Handling issues on the go</h4>
+                      </div>
+                      <ol class="notes-list">
+                        <li data-n="1"><strong>Reroute up front</strong> <span>A failure appears first on the screen, with a Reroute button.</span></li>
+                        <li data-n="2"><strong>Matching counts</strong> <span>Running, queued and devices online use the same colours as desktop.</span></li>
+                        <li data-n="3"><strong>Job detail</strong> <span>Keeps the desktop pipeline and both actions, sized for touch.</span></li>
+                      </ol>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -2144,6 +2534,22 @@
       bootstrap.Carousel.getOrCreateInstance(el, { touch: true });
     });
 
+    // Annotated screens: hovering (or tapping) a note lights up its box on the screen
+    document.querySelectorAll('.case-slide.annotated').forEach(function (slide) {
+      function set(n) {
+        slide.classList.toggle('has-active', !!n);
+        slide.querySelectorAll('.hot, .notes-list li').forEach(function (el) {
+          el.classList.toggle('is-active', !!n && el.getAttribute('data-n') === n);
+        });
+      }
+      slide.querySelectorAll('.notes-list li').forEach(function (li) {
+        li.addEventListener('mouseenter', function () { set(li.getAttribute('data-n')); });
+        li.addEventListener('mouseleave', function () { set(null); });
+        li.addEventListener('click', function () {
+          set(li.classList.contains('is-active') ? null : li.getAttribute('data-n'));
+        });
+      });
+    });
     // Click (or press Enter on) any project image to open it full size.
     (function () {
       var selector = '.tile-media img, .feature-pane img, .case-slide img';

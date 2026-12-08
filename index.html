@@ -1075,6 +1075,11 @@
       .client-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+
+      /* an odd one out at the end takes the full row instead of leaving a gap */
+      .client:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
     }
 
 
@@ -1964,14 +1969,14 @@
                      loading="lazy" decoding="async" alt="OpsLevel website">
               </a>
 
-              <a class="client" href="https://www.physiomed.ca/" target="_blank" rel="noopener">
-                <img src="images/clients/physiomed.png" width="482" height="62"
-                     loading="lazy" decoding="async" alt="PhysioMed website">
+              <a class="client" href="https://www.instagram.com/grandville_designbuild/" target="_blank" rel="noopener">
+                <img src="images/clients/grandville.png" width="492" height="130"
+                     loading="lazy" decoding="async" alt="Grandville Design and Build on Instagram">
               </a>
 
-              <a class="client" href="https://www.youtube.com/@FilmStack" target="_blank" rel="noopener">
-                <img src="images/clients/filmstack-wordmark.png" width="388" height="76"
-                     loading="lazy" decoding="async" alt="FilmStack YouTube channel">
+              <a class="client" href="https://www.conchee.com/" target="_blank" rel="noopener">
+                <img src="images/conchee.svg" width="273" height="75"
+                     loading="lazy" decoding="async" alt="Conchee website">
               </a>
             </div>
           </div>

@@ -299,6 +299,23 @@
       box-shadow: 6px 6px 0 #D3DDEA, 0 0 60px rgba(30, 50, 90, 0.12);
     }
 
+    /* Isometric grid on the same tilted plane, reaching well past the page and
+       fading out towards the edges. Sits just under the page (translateZ(-2px)). */
+    .iso-page::before {
+      content: "";
+      position: absolute;
+      inset: -75%;
+      transform: translateZ(-2px);
+      background-image:
+        linear-gradient(rgba(70, 90, 140, 0.28) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(70, 90, 140, 0.28) 1px, transparent 1px);
+      background-size: 48px 48px;
+      background-position: center;
+      -webkit-mask-image: radial-gradient(closest-side, #000 25%, transparent 100%);
+              mask-image: radial-gradient(closest-side, #000 25%, transparent 100%);
+      pointer-events: none;
+    }
+
     .iso-card,
     .iso-shadow {
       position: absolute;

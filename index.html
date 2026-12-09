@@ -651,7 +651,7 @@
     }
 
     .notes {
-      flex: 0 0 290px;
+      flex: 0 0 330px;
       min-width: 0;
       display: flex;
       flex-direction: column;
@@ -693,7 +693,7 @@
       display: grid;
       grid-template-columns: 24px 1fr;
       column-gap: 12px;
-      padding: 10px;
+      padding: 8px 10px;
       margin: 0 -10px;
       border-radius: 10px;
       font-size: 13.5px;
@@ -709,6 +709,18 @@
 
     .notes-list li::before { grid-row: 1 / span 2; }
     .notes-list li > * { grid-column: 2; }
+
+    .notes-list .why {
+      display: block;
+      margin-top: 4px;
+      color: rgba(230, 233, 239, 0.92);
+    }
+
+    .notes-list .why::before {
+      content: "Goal: ";
+      font-weight: 600;
+      color: var(--note-accent);
+    }
 
     .notes-list strong {
       display: block;
@@ -1783,9 +1795,9 @@
                         <h4 class="notes-title">Checking overall performance</h4>
                       </div>
                       <ol class="notes-list">
-                        <li data-n="1"><strong>Totals with trends</strong> <span>Three totals, each with a trend chip and labelled CAD, show the current position and its direction.</span></li>
-                        <li data-n="2"><strong>Range on the chart</strong> <span>The 1M to All buttons sit on the chart they filter.</span></li>
-                        <li data-n="3"><strong>Inline rate bars</strong> <span>Each rate has a bar beside it for quick comparison. Green and red are used only for returns going up or down.</span></li>
+                        <li data-n="1"><strong>Totals with trends</strong> <span>Three totals, each with a trend chip and labelled CAD, show the current position and its direction.</span> <span class="why">Users get the headline answer before reading a single chart.</span></li>
+                        <li data-n="2"><strong>Range on the chart</strong> <span>The 1M to All buttons sit on the chart they filter.</span> <span class="why">With the control next to what it changes, the effect is obvious and there is no toolbar to hunt through.</span></li>
+                        <li data-n="3"><strong>Inline rate bars</strong> <span>Each rate has a bar beside it. Green and red are used only for returns going up or down.</span> <span class="why">Rates are compared by length instead of by reading numbers, and colour never needs decoding.</span></li>
                       </ol>
                     </div>
                   </div>
@@ -1809,9 +1821,9 @@
                         <h4 class="notes-title">Browsing and comparing datasets</h4>
                       </div>
                       <ol class="notes-list">
-                        <li data-n="1"><strong>Filter counts</strong> <span>Each tab shows how many datasets it holds: All 6, Positive 3, Negative 3.</span></li>
-                        <li data-n="2"><strong>Details beside the list</strong> <span>Selecting a dataset opens its rate and return in a side panel, so the list stays in view.</span></li>
-                        <li data-n="3"><strong>Comparison chart</strong> <span>All rates are charted together, with the selected dataset in green.</span></li>
+                        <li data-n="1"><strong>Filter counts</strong> <span>Each tab shows how many datasets it holds: All 6, Positive 3, Negative 3.</span> <span class="why">Users know what a filter will return before clicking, so there are no empty results.</span></li>
+                        <li data-n="2"><strong>Details beside the list</strong> <span>Selecting a dataset opens its rate and return in a side panel, not a new page.</span> <span class="why">The list stays in view, so users can step through datasets without losing their place.</span></li>
+                        <li data-n="3"><strong>Comparison chart</strong> <span>All rates are charted together, with the selected dataset in green.</span> <span class="why">Users see how one dataset ranks against the rest without opening each one.</span></li>
                       </ol>
                     </div>
                   </div>
@@ -1835,9 +1847,9 @@
                         <h4 class="notes-title">Reading and acting on alerts</h4>
                       </div>
                       <ol class="notes-list">
-                        <li data-n="1"><strong>Unread markers</strong> <span>Unread messages have a dot, and the newest alert is highlighted at the top.</span></li>
-                        <li data-n="2"><strong>Summary, then figures</strong> <span>One sentence says what happened, followed by the four figures behind it.</span></li>
-                        <li data-n="3"><strong>Actions in the alert</strong> <span>View dataset and Adjust alert threshold sit inside the alert itself.</span></li>
+                        <li data-n="1"><strong>Unread markers</strong> <span>Unread messages have a dot, and the newest alert is highlighted at the top.</span> <span class="why">What needs attention is clear at a glance, so urgent alerts are never buried.</span></li>
+                        <li data-n="2"><strong>Summary, then figures</strong> <span>One sentence says what happened, followed by the four figures behind it.</span> <span class="why">Users understand the alert in seconds, then check the numbers only if they need to.</span></li>
+                        <li data-n="3"><strong>Actions in the alert</strong> <span>View dataset and Adjust alert threshold sit inside the alert itself.</span> <span class="why">Users act on it straight away instead of looking for the right screen.</span></li>
                       </ol>
                     </div>
                   </div>
@@ -1861,9 +1873,9 @@
                         <h4 class="notes-title">Asking questions about the data</h4>
                       </div>
                       <ol class="notes-list">
-                        <li data-n="1"><strong>Scope tag</strong> <span>Shows which data the answer used: six datasets, May 2020.</span></li>
-                        <li data-n="2"><strong>Answers as charts</strong> <span>Results come back as a sorted chart in the same colours as the rest of the app.</span></li>
-                        <li data-n="3"><strong>Suggested follow-ups</strong> <span>Next questions are one tap away, and a note under the input reminds people to check key numbers.</span></li>
+                        <li data-n="1"><strong>Scope tag</strong> <span>Shows which data the answer used: six datasets, May 2020.</span> <span class="why">Users can tell at once whether the answer covers what they asked, which builds trust in it.</span></li>
+                        <li data-n="2"><strong>Answers as charts</strong> <span>Results come back as a sorted chart in the same colours as the rest of the app.</span> <span class="why">A chart is quicker to scan than a paragraph, and there is nothing new to learn to read it.</span></li>
+                        <li data-n="3"><strong>Suggested follow-ups</strong> <span>Next questions are one tap away, and a note under the input reminds people to check key numbers.</span> <span class="why">Users keep exploring without typing, and know to verify before acting.</span></li>
                       </ol>
                     </div>
                   </div>
@@ -1887,9 +1899,9 @@
                         <h4 class="notes-title">Managing account and preferences</h4>
                       </div>
                       <ol class="notes-list">
-                        <li data-n="1"><strong>Regional settings together</strong> <span>Currency, time zone and date format sit side by side, since together they control how numbers and dates are shown.</span></li>
-                        <li data-n="2"><strong>Notification triggers</strong> <span>Each toggle states when it fires, such as a return moving more than 20%.</span></li>
-                        <li data-n="3"><strong>Delete set apart</strong> <span>Delete workspace sits in its own red-tinted card, away from everyday settings.</span></li>
+                        <li data-n="1"><strong>Regional settings together</strong> <span>Currency, time zone and date format sit side by side, since together they control how numbers and dates are shown.</span> <span class="why">Users set them in one go and see consistent figures everywhere.</span></li>
+                        <li data-n="2"><strong>Notification triggers</strong> <span>Each toggle states when it fires, such as a return moving more than 20%.</span> <span class="why">Users know exactly what they are signing up for, so alerts stay useful instead of noisy.</span></li>
+                        <li data-n="3"><strong>Delete set apart</strong> <span>Delete workspace sits in its own red-tinted card, away from everyday settings.</span> <span class="why">Keeping it separate makes an accidental, permanent click much less likely.</span></li>
                       </ol>
                     </div>
                   </div>
@@ -1918,9 +1930,9 @@
                         <h4 class="notes-title">Overview and database on mobile</h4>
                       </div>
                       <ol class="notes-list">
-                        <li data-n="1"><strong>Bottom tab bar</strong> <span>The sidebar becomes a bottom tab bar with the same five sections, within thumb reach.</span></li>
-                        <li data-n="2"><strong>Stacked rows</strong> <span>Each table row becomes two lines: name and return, then rate bar and date.</span></li>
-                        <li data-n="3"><strong>Search and filters up top</strong> <span>Search and the All, Positive and Negative filters run full width at the top.</span></li>
+                        <li data-n="1"><strong>Bottom tab bar</strong> <span>The sidebar becomes a bottom tab bar with the same five sections, within thumb reach.</span> <span class="why">One-handed use is easy, and people who know the desktop already know where everything is.</span></li>
+                        <li data-n="2"><strong>Stacked rows</strong> <span>Each table row becomes two lines: name and return, then rate bar and date.</span> <span class="why">Nothing is cut or hidden, and there is no sideways scrolling.</span></li>
+                        <li data-n="3"><strong>Search and filters up top</strong> <span>Search and the All, Positive and Negative filters run full width at the top.</span> <span class="why">Wide tap targets, and users narrow the list before they start scrolling.</span></li>
                       </ol>
                     </div>
                   </div>
@@ -1949,9 +1961,9 @@
                         <h4 class="notes-title">Messages and chat on mobile</h4>
                       </div>
                       <ol class="notes-list">
-                        <li data-n="1"><strong>Pinned alert</strong> <span>The urgent alert is pinned as a card with its actions. Other messages follow in a compact list.</span></li>
-                        <li data-n="2"><strong>Scope tag</strong> <span>The same scope tag as on desktop shows which data an answer uses.</span></li>
-                        <li data-n="3"><strong>Typing indicator</strong> <span>A tapped suggestion is posted as your message, and an indicator shows the assistant is working.</span></li>
+                        <li data-n="1"><strong>Pinned alert</strong> <span>The urgent alert is pinned as a card with its actions. Other messages follow in a compact list.</span> <span class="why">The one thing that matters is handled first, without scrolling.</span></li>
+                        <li data-n="2"><strong>Scope tag</strong> <span>The same scope tag as on desktop shows which data an answer uses.</span> <span class="why">People switching devices read it the same way, so nothing has to be relearned.</span></li>
+                        <li data-n="3"><strong>Typing indicator</strong> <span>A tapped suggestion is posted as your message, and an indicator shows the assistant is working.</span> <span class="why">Instant feedback means users don't tap twice or assume the app has frozen.</span></li>
                       </ol>
                     </div>
                   </div>
@@ -2058,9 +2070,9 @@
                         <h4 class="notes-title">Monitoring jobs and devices</h4>
                       </div>
                       <ol class="notes-list">
-                        <li data-n="1"><strong>Counts with sparklines</strong> <span>Each count has a sparkline and a short status note, such as ENC-03 offline in red.</span></li>
-                        <li data-n="2"><strong>Shared status colours</strong> <span>Devices and jobs use the same pills: green online, amber busy, red offline.</span></li>
-                        <li data-n="3"><strong>Filter counts</strong> <span>Job filters show their counts, so a failed job is visible even in a long table.</span></li>
+                        <li data-n="1"><strong>Counts with sparklines</strong> <span>Each count has a sparkline and a short status note, such as ENC-03 offline in red.</span> <span class="why">Operators see the number, its trend and any problem in one glance.</span></li>
+                        <li data-n="2"><strong>Shared status colours</strong> <span>Devices and jobs use the same pills: green online, amber busy, red offline.</span> <span class="why">Learned once, the colours read the same everywhere, which makes scanning faster.</span></li>
+                        <li data-n="3"><strong>Filter counts</strong> <span>Job filters show their counts, so a failed job is visible even in a long table.</span> <span class="why">Problems surface without operators scrolling to look for them.</span></li>
                       </ol>
                     </div>
                   </div>
@@ -2084,9 +2096,9 @@
                         <h4 class="notes-title">Diagnosing a failed job</h4>
                       </div>
                       <ol class="notes-list">
-                        <li data-n="1"><strong>Error banner</strong> <span>States what broke, why, and which device has free inputs to take over.</span></li>
-                        <li data-n="2"><strong>Retry and Reroute</strong> <span>Both actions sit beside the title. Retry is primary as the lower-risk option.</span></li>
-                        <li data-n="3"><strong>Pipeline and log</strong> <span>The failed step is marked with its time, and the log below shows the detail.</span></li>
+                        <li data-n="1"><strong>Error banner</strong> <span>States what broke, why, and which device has free inputs to take over.</span> <span class="why">Operators get the diagnosis and the fix together, cutting time off air.</span></li>
+                        <li data-n="2"><strong>Retry and Reroute</strong> <span>Both actions sit beside the title. Retry is primary as the lower-risk option.</span> <span class="why">Under pressure, the safest choice is the easiest one to hit.</span></li>
+                        <li data-n="3"><strong>Pipeline and log</strong> <span>The failed step is marked with its time, and the log below shows the detail.</span> <span class="why">Operators see where it failed first, and read the log only if they need more.</span></li>
                       </ol>
                     </div>
                   </div>
@@ -2110,9 +2122,9 @@
                         <h4 class="notes-title">Planning what runs when</h4>
                       </div>
                       <ol class="notes-list">
-                        <li data-n="1"><strong>Now line</strong> <span>A red line marks the current time across every row.</span></li>
-                        <li data-n="2"><strong>Status colours</strong> <span>Blocks use the same colours as elsewhere: green live, blue scheduled, grey done, red failed.</span></li>
-                        <li data-n="3"><strong>One row per device</strong> <span>Each row is a device or output, so clashes and gaps show up on the grid.</span></li>
+                        <li data-n="1"><strong>Now line</strong> <span>A red line marks the current time across every row.</span> <span class="why">Operators instantly see what is live, what is next and what has already run.</span></li>
+                        <li data-n="2"><strong>Status colours</strong> <span>Blocks use the same colours as elsewhere: green live, blue scheduled, grey done, red failed.</span> <span class="why">Nothing new to learn, so a failure stands out right away.</span></li>
+                        <li data-n="3"><strong>One row per device</strong> <span>Each row is a device or output, so clashes and gaps show up on the grid.</span> <span class="why">Double bookings are caught while planning, not when something fails on air.</span></li>
                       </ol>
                     </div>
                   </div>
@@ -2141,9 +2153,9 @@
                         <h4 class="notes-title">Handling issues on the go</h4>
                       </div>
                       <ol class="notes-list">
-                        <li data-n="1"><strong>Reroute up front</strong> <span>A failure appears first on the screen, with a Reroute button.</span></li>
-                        <li data-n="2"><strong>Matching counts</strong> <span>Running, queued and devices online use the same colours as desktop.</span></li>
-                        <li data-n="3"><strong>Job detail</strong> <span>Keeps the desktop pipeline and both actions, sized for touch.</span></li>
+                        <li data-n="1"><strong>Reroute up front</strong> <span>A failure appears first on the screen, with a Reroute button.</span> <span class="why">Whoever is on call can fix it in one tap, without getting to a laptop.</span></li>
+                        <li data-n="2"><strong>Matching counts</strong> <span>Running, queued and devices online use the same colours as desktop.</span> <span class="why">The phone reads like a smaller console, so there is nothing to relearn.</span></li>
+                        <li data-n="3"><strong>Job detail</strong> <span>Keeps the desktop pipeline and both actions, sized for touch.</span> <span class="why">Operators get the full picture on the phone and can act on it, not just be notified.</span></li>
                       </ol>
                     </div>
                   </div>

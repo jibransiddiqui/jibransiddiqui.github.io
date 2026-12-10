@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay case study | Jibran Siddiqui</title>
+  <meta name="description" content="Relay, a broadcast operations console concept by Jibran Siddiqui: the problem, the users, the design principles and the annotated desktop and mobile screens.">
+  <meta name="theme-color" content="#0E1020">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%232B4BFF'/%3E%3C/svg%3E">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jibransiddiqui.github.io/relay/">
+  <meta property="og:title" content="Relay: Broadcast Operations Console | Jibran Siddiqui">
+  <meta property="og:description" content="A UI/UX case study: one console for broadcast jobs, devices and scheduling, with a one-tap fix on mobile.">
+  <meta property="og:image" content="https://jibransiddiqui.github.io/images/relay/relay-angled.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/case.css">
+</head>
+
+<body>
+  <div id="top" class="site case-page" style="--project-accent: #FF7A45; --project-accent-soft: rgba(255, 122, 69, 0.16); --project-ink: #C94C1C;">
+
+    <nav class="navbar navbar-expand-md py-2 site-nav">
+      <div class="container">
+        <a class="navbar-brand p-0 brand" href="../index.html">
+          <span class="brand-mark"></span>
+          Jibran Siddiqui
+        </a>
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#site-nav"
+                aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-md-end" id="site-nav">
+          <ul class="navbar-nav gap-md-4">
+            <li class="nav-item"><a class="nav-link" href="../index.html#ui-ux">UI/UX</a></li>
+            <li class="nav-item"><a class="nav-link" href="../index.html#experience">Experience</a></li>
+            <li class="nav-item"><a class="nav-link" href="../index.html#work">Logos</a></li>
+            <li class="nav-item"><a class="nav-link" href="../index.html#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="../Jibran_Siddiqui_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+
+      <!-- ================= HEADER ================= -->
+      <header class="wrap cs-hero">
+        <a class="cs-back" href="../index.html#ui-ux">
+          <svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          All work
+        </a>
+
+        <div class="eyebrow">Case study · UI/UX · Self-initiated concept</div>
+
+        <div class="cs-brand" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <rect width="32" height="32" rx="7" fill="#EE5E2A"/>
+            <path d="M10 19 16 13l6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <h1 class="cs-title">Relay</h1>
+        <p class="cs-lede">
+          A broadcast operations console: one place for a team to run jobs, devices and scheduling,
+          with an on-call phone app that flags failures and offers a one-tap fix.
+        </p>
+
+        <div class="cs-meta">
+          <div><div class="meta-label">Role</div><div>UI/UX Design</div></div>
+          <div><div class="meta-label">Platforms</div><div>Desktop Web and Mobile</div></div>
+          <div><div class="meta-label">Tools</div><div>Figma</div></div>
+          <div><div class="meta-label">Scope</div><div>Research, UI/UX, Responsive Design</div></div>
+        </div>
+      </header>
+
+      <div class="wrap">
+        <div class="cs-cover">
+          <img src="../images/relay/relay-angled.jpg" width="2400" height="1808"
+               alt="Angled view of the Relay screens: home dashboard, scheduler, a failed job and the on-call phone app">
+        </div>
+      </div>
+
+      <div class="wrap">
+
+        <!-- ================= 01 THE PROBLEM ================= -->
+        <section class="cs-section" id="problem">
+          <div class="cs-label"><span class="cs-num">01</span><h2>The problem</h2></div>
+          <div class="cs-body">
+            <p class="big">
+              In broadcast, every second off air counts. But spotting and fixing a failure usually
+              means jumping between separate tools.
+              <br><br>How can we give operators one place to see a problem, understand it and fix it, wherever they are?
+            </p>
+            <p>
+              Job status, device health and the schedule usually live in different places. When
+              something fails, the operator has to work out what broke and what's free to take over,
+              while the clock is running. Away from the desk, they can't do anything until they reach
+              a laptop.
+            </p>
+            <p>
+              Relay explores a single console where every failure comes with its cause and a fix,
+              on desktop and on a phone.
+            </p>
+          </div>
+        </section>
+
+        <!-- ================= 02 WHO IT'S FOR ================= -->
+        <section class="cs-section" id="users">
+          <div class="cs-label"><span class="cs-num">02</span><h2>Who it's for</h2></div>
+          <div class="cs-body">
+            <p>
+              Three roles shaped the design. Each one points to a different part of the product.
+            </p>
+            <div class="cs-cards">
+              <div class="cs-card">
+                <span class="n">On shift</span>
+                <h3>The Operator</h3>
+                <p class="quote">"Is everything on air, and what needs me now?"</p>
+                <p>Needs problems to stand out instantly. Shaped the home screen and job detail.</p>
+              </div>
+              <div class="cs-card">
+                <span class="n">Plans ahead</span>
+                <h3>The Scheduler</h3>
+                <p class="quote">"Which device is free at 19:30?"</p>
+                <p>Books devices ahead and avoids clashes. Shaped the scheduler.</p>
+              </div>
+              <div class="cs-card">
+                <span class="n">Away from the desk</span>
+                <h3>The On-call</h3>
+                <p class="quote">"Something failed. Can I fix it from here?"</p>
+                <p>Gets paged out of hours and needs to act from a phone. Shaped the mobile app.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 03 PRINCIPLES ================= -->
+        <section class="cs-section" id="principles">
+          <div class="cs-label"><span class="cs-num">03</span><h2>Design principles</h2></div>
+          <div class="cs-body">
+            <p>
+              Four rules guided every screen and settled most decisions along the way.
+            </p>
+            <div class="cs-cards two">
+              <div class="cs-card">
+                <span class="n">01</span>
+                <h3>Status before detail</h3>
+                <p>Every screen leads with what's running and what's broken. Logs come second.</p>
+              </div>
+              <div class="cs-card">
+                <span class="n">02</span>
+                <h3>One status language</h3>
+                <p>Same colours and labels for jobs, devices, the schedule and mobile, so status only has to be learned once.</p>
+              </div>
+              <div class="cs-card">
+                <span class="n">03</span>
+                <h3>Every failure comes with a fix</h3>
+                <p>An error always says what broke, why, and how to recover.</p>
+              </div>
+              <div class="cs-card">
+                <span class="n">04</span>
+                <h3>Safest action is the easiest</h3>
+                <p>Retry is the primary button. Bigger changes like Reroute are one step away.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 04 STRUCTURE ================= -->
+        <section class="cs-section" id="structure">
+          <div class="cs-label"><span class="cs-num">04</span><h2>Structure</h2></div>
+          <div class="cs-body">
+            <p>
+              Organised around the questions an operations team asks during a shift. Mobile keeps
+              only what on-call needs: status, jobs, devices and alerts.
+            </p>
+            <div class="cs-ia" role="img" aria-label="Information architecture: Relay splits into Home, Jobs, Devices, Scheduler and Imports">
+              <div class="root">Relay</div>
+              <div class="stem"></div>
+              <div class="branches">
+                <div class="node"><strong>Home</strong><ul><li>Live counts</li><li>Apps</li><li>Devices and jobs</li></ul><span class="task">What needs me now?</span></div>
+                <div class="node"><strong>Jobs</strong><ul><li>Job list</li><li>Pipeline</li><li>Log and actions</li></ul><span class="task">What broke, and why?</span></div>
+                <div class="node"><strong>Devices</strong><ul><li>Encoders</li><li>Recorders</li><li>Free inputs</li></ul><span class="task">What's available?</span></div>
+                <div class="node"><strong>Scheduler</strong><ul><li>Timeline</li><li>Device rows</li><li>Bookings</li></ul><span class="task">What runs when?</span></div>
+                <div class="node"><strong>Imports</strong><ul><li>Incoming media</li><li>Sync status</li><li>Storage</li></ul><span class="task">What's arrived?</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 05 SCREENS ================= -->
+        <section class="cs-section" id="screens">
+          <div class="cs-label"><span class="cs-num">05</span><h2>Key screens</h2></div>
+          <div class="cs-body">
+            <p>
+              Numbered markers point to the decisions behind each screen. Hover or tap a note to
+              highlight its marker; select a screen to see it full size.
+            </p>
+          </div>
+        </section>
+
+        <div class="cs-screens">
+          <h3 class="cs-group-title">Desktop</h3>
+          <div class="stage">
+            <div class="case-slide annotated">
+              <div class="shots">
+                <div class="shot">
+                  <img class="screen" src="../images/relay/relay-home.png" width="1440" height="1024"
+                       loading="lazy" decoding="async"
+                       alt="Relay desktop home: jobs running, queued, devices online and storage cards, an Apps launcher, a Devices list with one encoder offline, Imports folders and a Jobs table with progress bars">
+                  <span class="hot" data-n="1" style="--x:2%; --y:16%; --w:96%; --h:11%" aria-hidden="true"></span>
+                  <span class="hot" data-n="2" style="--x:62.8%; --y:28.2%; --w:35.2%; --h:30%" aria-hidden="true"></span>
+                  <span class="hot" data-n="3" style="--x:72.5%; --y:59.8%; --w:24.8%; --h:4.6%" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="notes">
+                <div class="notes-head">
+                  <div class="eyebrow">Desktop · Home</div>
+                  <h4 class="notes-title">Monitoring jobs and devices</h4>
+                </div>
+                <ol class="notes-list">
+                  <li data-n="1"><strong>Counts with sparklines</strong> <span>Each count carries its trend and any problem.</span> <span class="why">Operators spot an issue at a glance, before reading a table.</span></li>
+                  <li data-n="2"><strong>Shared status colours</strong> <span>Devices use the same colours as jobs.</span> <span class="why">One colour system to learn, so status reads the same everywhere.</span></li>
+                  <li data-n="3"><strong>Filter counts</strong> <span>Each filter shows how many jobs it holds.</span> <span class="why">A single failure stays visible, even in a long list.</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="case-slide annotated">
+              <div class="shots">
+                <div class="shot">
+                  <img class="screen" src="../images/relay/relay-job.png" width="1440" height="1024"
+                       loading="lazy" decoding="async"
+                       alt="Relay desktop job detail: a failed Remote feed job with a signal-lost alert and suggested reroute, a no-signal preview, uptime, bitrate and dropped-frame stats, and the job pipeline">
+                  <span class="hot" data-n="1" style="--x:29.4%; --y:18.4%; --w:66.7%; --h:7%" aria-hidden="true"></span>
+                  <span class="hot" data-n="2" style="--x:79%; --y:10.3%; --w:17.2%; --h:5.1%" aria-hidden="true"></span>
+                  <span class="hot" data-n="3" style="--x:29.4%; --y:61.6%; --w:57.6%; --h:10.2%" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="notes">
+                <div class="notes-head">
+                  <div class="eyebrow">Desktop · Job detail</div>
+                  <h4 class="notes-title">Diagnosing a failed job</h4>
+                </div>
+                <ol class="notes-list">
+                  <li data-n="1"><strong>Error banner</strong> <span>What broke, why, and which device can take over.</span> <span class="why">Diagnosis and fix arrive together, which cuts time off air.</span></li>
+                  <li data-n="2"><strong>Retry first</strong> <span>Retry is primary, Reroute is secondary.</span> <span class="why">Under pressure, the safest option is the easiest to hit.</span></li>
+                  <li data-n="3"><strong>Pipeline and log</strong> <span>The failed step is marked, with the log below.</span> <span class="why">Operators see where it failed first and only read the log if they need to.</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="case-slide annotated">
+              <div class="shots">
+                <div class="shot">
+                  <img class="screen" src="../images/relay/relay-scheduler.png" width="1440" height="1024"
+                       loading="lazy" decoding="async"
+                       alt="Relay desktop Scheduler: a timeline of upcoming broadcast and ingest jobs laid out by device and time">
+                  <span class="hot" data-n="1" style="--x:52.6%; --y:18.2%; --w:4.6%; --h:78.6%" aria-hidden="true"></span>
+                  <span class="hot" data-n="2" style="--x:19.8%; --y:22.2%; --w:61%; --h:7.8%" aria-hidden="true"></span>
+                  <span class="hot" data-n="3" style="--x:2.3%; --y:20%; --w:14%; --h:77%" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="notes">
+                <div class="notes-head">
+                  <div class="eyebrow">Desktop · Scheduler</div>
+                  <h4 class="notes-title">Planning what runs when</h4>
+                </div>
+                <ol class="notes-list">
+                  <li data-n="1"><strong>Now line</strong> <span>Marks the current time across every row.</span> <span class="why">What is live, next and done is clear without reading times.</span></li>
+                  <li data-n="2"><strong>Status colours</strong> <span>The same colours as the rest of Relay.</span> <span class="why">Nothing new to learn, so a failure stands out right away.</span></li>
+                  <li data-n="3"><strong>One row per device</strong> <span>Each row is a real device or output.</span> <span class="why">Clashes are caught while planning, not when something fails on air.</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+          <h3 class="cs-group-title">Mobile</h3>
+          <div class="stage">
+            <div class="case-slide annotated">
+              <div class="shots">
+                <div class="shot">
+                  <img class="screen phone" src="../images/relay/relay-mobile-status.png" width="780" height="1688"
+                       loading="lazy" decoding="async"
+                       alt="Relay on-call phone app Status screen: a remote feed failure alert with a one-tap reroute, job and device counts, and the jobs on air now">
+                  <span class="hot" data-n="1" style="--x:3.6%; --y:16.6%; --w:92.8%; --h:20.6%" aria-hidden="true"></span>
+                  <span class="hot" data-n="2" style="--x:3.6%; --y:38.4%; --w:92.8%; --h:11%" aria-hidden="true"></span>
+                </div>
+                <div class="shot">
+                  <img class="screen phone" src="../images/relay/relay-mobile-job.png" width="780" height="1688"
+                       loading="lazy" decoding="async"
+                       alt="Relay on-call phone app job screen: the status, progress and pipeline of a single job with quick actions">
+                  <span class="hot" data-n="3" style="--x:3.6%; --y:49.4%; --w:92.8%; --h:37%" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="notes">
+                <div class="notes-head">
+                  <div class="eyebrow">Mobile · On-call status and job</div>
+                  <h4 class="notes-title">Handling issues on the go</h4>
+                </div>
+                <ol class="notes-list">
+                  <li data-n="1"><strong>Fix up front</strong> <span>A failure leads the screen with a one-tap Reroute.</span> <span class="why">On-call can recover without getting to a laptop.</span></li>
+                  <li data-n="2"><strong>Matching counts</strong> <span>Same counts and colours as desktop.</span> <span class="why">Nothing to relearn when switching devices.</span></li>
+                  <li data-n="3"><strong>Job detail</strong> <span>Same pipeline and actions as desktop, sized for touch.</span> <span class="why">On-call gets the full picture and can act, not just get notified.</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cs-next">
+          <div>
+            <div class="eyebrow" style="margin-bottom:12px">Next case study</div>
+            <a href="../dataly/index.html">Dataly: Finance Analytics Dashboard →</a>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <footer id="contact" class="contact">
+      <div class="wrap contact-inner">
+
+        <h2 class="contact-title">Have a logo or an interface <span class="accent-soft">to design?</span></h2>
+
+        <div class="d-flex flex-column gap-2 align-items-start">
+          <div class="contact-label">Email</div>
+          <a class="contact-email" href="mailto:jibran.siddiqui93@gmail.com">jibran.siddiqui93@gmail.com</a>
+        </div>
+
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/jibran-siddiqui-39b969236/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="../Jibran_Siddiqui_Resume.pdf" target="_blank" rel="noopener">Resume (PDF) ↗</a>
+        </div>
+
+        <div class="footer">
+          <span>© 2026 Jibran Siddiqui</span>
+          <a href="#top">Back to top</a>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <div class="modal fade viewer" id="image-viewer" tabindex="-1" aria-label="Image viewer" aria-hidden="true">
+    <button type="button" class="viewer-close" data-bs-dismiss="modal" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+        <path d="M3 3 L15 15 M15 3 L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </svg>
+    </button>
+    <button type="button" class="viewer-nav viewer-prev" aria-label="Previous image" hidden>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M12.5 4 6.5 10l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </button>
+    <button type="button" class="viewer-nav viewer-next" aria-label="Next image" hidden>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M7.5 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </button>
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content">
+        <div class="modal-body">
+          <img class="viewer-img" src="" alt="">
+          <p class="viewer-caption"></p>
+          <div class="viewer-count" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/site.js"></script>
+</body>
+</html>

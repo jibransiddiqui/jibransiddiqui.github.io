@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dataly case study | Jibran Siddiqui</title>
+  <meta name="description" content="Dataly, a finance analytics dashboard concept by Jibran Siddiqui: the problem, the users, the design principles and the annotated desktop and mobile screens.">
+  <meta name="theme-color" content="#0E1020">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%232B4BFF'/%3E%3C/svg%3E">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jibransiddiqui.github.io/dataly/">
+  <meta property="og:title" content="Dataly: Finance Analytics Dashboard | Jibran Siddiqui">
+  <meta property="og:description" content="A UI/UX case study: making large financial data sets readable at a glance, on desktop and mobile.">
+  <meta property="og:image" content="https://jibransiddiqui.github.io/images/dataly/dataly-angled.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/case.css">
+</head>
+
+<body>
+  <div id="top" class="site case-page">
+
+    <nav class="navbar navbar-expand-md py-2 site-nav">
+      <div class="container">
+        <a class="navbar-brand p-0 brand" href="../index.html">
+          <span class="brand-mark"></span>
+          Jibran Siddiqui
+        </a>
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#site-nav"
+                aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-md-end" id="site-nav">
+          <ul class="navbar-nav gap-md-4">
+            <li class="nav-item"><a class="nav-link" href="../index.html#ui-ux">UI/UX</a></li>
+            <li class="nav-item"><a class="nav-link" href="../index.html#experience">Experience</a></li>
+            <li class="nav-item"><a class="nav-link" href="../index.html#work">Logos</a></li>
+            <li class="nav-item"><a class="nav-link" href="../index.html#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="../Jibran_Siddiqui_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+
+      <!-- ================= HEADER ================= -->
+      <header class="wrap cs-hero">
+        <a class="cs-back" href="../index.html#ui-ux">
+          <svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          All work
+        </a>
+
+        <div class="eyebrow">Case study · UI/UX · Self-initiated concept</div>
+
+        <div class="cs-brand" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="#1FB985" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M16 2.5 27.5 9v14L16 29.5 4.5 23V9z"/>
+            <path d="M4.5 9 16 15.5 27.5 9"/>
+            <path d="M4.5 16 16 22.5 27.5 16"/>
+          </svg>
+        </div>
+
+        <h1 class="cs-title">Dataly</h1>
+        <p class="cs-lede">
+          A finance analytics dashboard that makes large data sets readable at a glance: an overview,
+          a dataset browser, an alerts inbox and a chat assistant, on desktop and mobile.
+        </p>
+
+        <div class="cs-meta">
+          <div><div class="meta-label">Role</div><div>UI/UX Design</div></div>
+          <div><div class="meta-label">Platforms</div><div>Desktop Web and Mobile</div></div>
+          <div><div class="meta-label">Tools</div><div>Figma</div></div>
+          <div><div class="meta-label">Scope</div><div>Research, UI/UX, Responsive Design</div></div>
+        </div>
+      </header>
+
+      <div class="wrap">
+        <div class="cs-cover">
+          <img src="../images/dataly/dataly-angled.jpg" width="2400" height="1808"
+               alt="Angled view of the Dataly dashboard screens: overview, database and alerts">
+        </div>
+      </div>
+
+      <div class="wrap">
+
+        <!-- ================= 01 THE PROBLEM ================= -->
+        <section class="cs-section" id="problem">
+          <div class="cs-label"><span class="cs-num">01</span><h2>The problem</h2></div>
+          <div class="cs-body">
+            <p class="big">
+              Financial data is easy to collect and hard to read. People end up piecing together
+              how they're doing from spreadsheets, exports and emails.
+              <br><br>How can we create a dashboard that simplifies the daunting task of parsing all of this information?
+            </p>
+            <p>
+              Most finance tools show everything at once: dense tables, many charts, and alerts that
+              say something moved without saying why or what to do about it. The question people
+              actually come with, <i>"how am I doing, and does anything need my attention?"</i>, takes digging to answer.
+            </p>
+            <p>
+              Dataly explores what a user-focused dashboard could look like: a clear hierarchy with
+              headline numbers first, detail only when it's asked for, and alerts and answers that
+              explain themselves and notify when needed.
+            </p>
+          </div>
+        </section>
+
+        <!-- ================= 02 WHO IT'S FOR ================= -->
+        <section class="cs-section" id="users">
+          <div class="cs-label"><span class="cs-num">02</span><h2>Who it's for</h2></div>
+          <div class="cs-body">
+            <p>
+              Three kinds of use shaped the design. Each one points to a different part of the product.
+            </p>
+            <div class="cs-cards">
+              <div class="cs-card">
+                <span class="n">Checks in weekly</span>
+                <h3>The Owner</h3>
+                <p class="quote">"Am I up or down, and is anything wrong?"</p>
+                <p>Needs the answer in seconds, without reading a chart. Shaped the overview.</p>
+              </div>
+              <div class="cs-card">
+                <span class="n">Works in the detail</span>
+                <h3>The Analyst</h3>
+                <p class="quote">"How does this dataset compare with the rest?"</p>
+                <p>Filters, compares and steps through datasets. Shaped the database and chat.</p>
+              </div>
+              <div class="cs-card">
+                <span class="n">Away from the desk</span>
+                <h3>The On-the-go</h3>
+                <p class="quote">"Something dropped. Do I need to act?"</p>
+                <p>Reads an alert on a phone and acts from there. Shaped messages and mobile.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 03 PRINCIPLES ================= -->
+        <section class="cs-section" id="principles">
+          <div class="cs-label"><span class="cs-num">03</span><h2>Design principles</h2></div>
+          <div class="cs-body">
+            <p>
+              Four rules guided every screen and settled most decisions along the way.
+            </p>
+            <div class="cs-cards two">
+              <div class="cs-card">
+                <span class="n">01</span>
+                <h3>Answer first, detail on demand</h3>
+                <p>Every screen opens with the conclusion. Tables, logs and history are one step away.</p>
+              </div>
+              <div class="cs-card">
+                <span class="n">02</span>
+                <h3>Controls beside what they change</h3>
+                <p>Filters sit on the chart or list they affect, so cause and effect are always in the same place.</p>
+              </div>
+              <div class="cs-card">
+                <span class="n">03</span>
+                <h3>Colour means one thing</h3>
+                <p>Green and red are kept for returns going up or down. Everything else stays neutral, so colour never needs decoding.</p>
+              </div>
+              <div class="cs-card">
+                <span class="n">04</span>
+                <h3>One product on every screen</h3>
+                <p>Mobile is rebuilt for one hand, not shrunk. Same sections, same words, same colours.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 04 STRUCTURE ================= -->
+        <section class="cs-section" id="structure">
+          <div class="cs-label"><span class="cs-num">04</span><h2>Structure</h2></div>
+          <div class="cs-body">
+            <p>
+              The product is organised around the jobs people come to do, not around the data. Five
+              sections, each answering one question, keep navigation short enough to fit a phone's
+              tab bar without a "More" menu.
+            </p>
+            <div class="cs-ia" role="img" aria-label="Information architecture: Dataly splits into Overview, Database, Messages, Chat and Account">
+              <div class="root">Dataly</div>
+              <div class="stem"></div>
+              <div class="branches">
+                <div class="node"><strong>Overview</strong><ul><li>Headline totals</li><li>Investment curve</li><li>Dataset rates</li></ul><span class="task">How am I doing?</span></div>
+                <div class="node"><strong>Database</strong><ul><li>Filtered list</li><li>Dataset details</li><li>Comparison</li></ul><span class="task">How does it compare?</span></div>
+                <div class="node"><strong>Messages</strong><ul><li>Alerts</li><li>Team messages</li><li>Actions</li></ul><span class="task">What changed?</span></div>
+                <div class="node"><strong>Chat</strong><ul><li>Scoped answers</li><li>Charts</li><li>Follow-ups</li></ul><span class="task">Can you find…?</span></div>
+                <div class="node"><strong>Account</strong><ul><li>Regional settings</li><li>Notifications</li><li>Security</li></ul><span class="task">Set it up my way</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 05 SCREENS ================= -->
+        <section class="cs-section" id="screens">
+          <div class="cs-label"><span class="cs-num">05</span><h2>Key screens</h2></div>
+          <div class="cs-body">
+            <p>
+              Numbered markers point to the decisions behind each screen. Hover or tap a note to
+              highlight its marker; select a screen to see it full size.
+            </p>
+          </div>
+        </section>
+
+        <div class="cs-screens">
+          <h3 class="cs-group-title">Desktop</h3>
+          <div class="stage">
+            <div class="case-slide annotated">
+              <div class="shots">
+                <div class="shot">
+                  <img class="screen" src="../images/dataly/dataly-desktop-overview.png" width="1440" height="1080"
+                       loading="lazy" decoding="async"
+                       alt="Dataly desktop dashboard overview: sidebar navigation, Quarter, Annual and Investment differential cards, an Investment curve comparing incoming and outgoing, and a Dataset rates table">
+                  <span class="hot" data-n="1" style="--x:17.8%; --y:18.1%; --w:80%; --h:14.8%" aria-hidden="true"></span>
+                  <span class="hot" data-n="2" style="--x:84.4%; --y:36.6%; --w:12.2%; --h:4.6%" aria-hidden="true"></span>
+                  <span class="hot" data-n="3" style="--x:43.6%; --y:72.5%; --w:15.4%; --h:19.2%" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="notes">
+                <div class="notes-head">
+                  <div class="eyebrow">Desktop · Overview</div>
+                  <h4 class="notes-title">Checking overall performance</h4>
+                </div>
+                <ol class="notes-list">
+                  <li data-n="1"><strong>Totals with trends</strong> <span>Three totals, each with a trend chip.</span> <span class="why">Users get the headline answer before reading a chart.</span></li>
+                  <li data-n="2"><strong>Range on the chart</strong> <span>The time range sits on the chart it filters.</span> <span class="why">The effect of the control is obvious, with no toolbar to hunt through.</span></li>
+                  <li data-n="3"><strong>Inline rate bars</strong> <span>Rates shown as bars. Colour is only used for returns.</span> <span class="why">Rates are compared at a glance, and colour never needs decoding.</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="case-slide annotated">
+              <div class="shots">
+                <div class="shot">
+                  <img class="screen" src="../images/dataly/dataly-desktop-database.png" width="1440" height="1080"
+                       loading="lazy" decoding="async"
+                       alt="Dataly desktop Database screen: summary of positive and negative returns, a filterable dataset list, and a details panel comparing rates across all six datasets">
+                  <span class="hot" data-n="1" style="--x:18.8%; --y:31.4%; --w:21.4%; --h:5.1%" aria-hidden="true"></span>
+                  <span class="hot" data-n="2" style="--x:70%; --y:31%; --w:27.8%; --h:27%" aria-hidden="true"></span>
+                  <span class="hot" data-n="3" style="--x:71.2%; --y:60.6%; --w:25.4%; --h:27.4%" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="notes">
+                <div class="notes-head">
+                  <div class="eyebrow">Desktop · Database</div>
+                  <h4 class="notes-title">Browsing and comparing datasets</h4>
+                </div>
+                <ol class="notes-list">
+                  <li data-n="1"><strong>Filter counts</strong> <span>Each filter shows how many datasets it holds.</span> <span class="why">Users know what a filter returns before clicking.</span></li>
+                  <li data-n="2"><strong>Details beside the list</strong> <span>Details open in a side panel, not a new page.</span> <span class="why">Users step through datasets without losing their place.</span></li>
+                  <li data-n="3"><strong>Comparison chart</strong> <span>The selected dataset is shown against all the others.</span> <span class="why">A number is never read without context.</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="case-slide annotated">
+              <div class="shots">
+                <div class="shot">
+                  <img class="screen" src="../images/dataly/dataly-desktop-messages.png" width="1440" height="1080"
+                       loading="lazy" decoding="async"
+                       alt="Dataly desktop Messages screen: an inbox of alerts and team updates beside an open alert that Data Set 4 dropped below -50%, with key figures and a return trend chart">
+                  <span class="hot" data-n="1" style="--x:18.9%; --y:28.5%; --w:25.6%; --h:7.4%" aria-hidden="true"></span>
+                  <span class="hot" data-n="2" style="--x:48.6%; --y:27.4%; --w:47.6%; --h:20.6%" aria-hidden="true"></span>
+                  <span class="hot" data-n="3" style="--x:48.6%; --y:66.4%; --w:21.4%; --h:5.2%" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="notes">
+                <div class="notes-head">
+                  <div class="eyebrow">Desktop · Messages</div>
+                  <h4 class="notes-title">Reading and acting on alerts</h4>
+                </div>
+                <ol class="notes-list">
+                  <li data-n="1"><strong>Unread markers</strong> <span>Unread and urgent messages stand out at the top.</span> <span class="why">Urgent alerts are never buried.</span></li>
+                  <li data-n="2"><strong>Summary, then figures</strong> <span>One sentence explains the alert, the figures follow.</span> <span class="why">Users understand it in seconds and check the numbers only if needed.</span></li>
+                  <li data-n="3"><strong>Actions in the alert</strong> <span>The next steps sit inside the alert.</span> <span class="why">Users act straight away instead of looking for the right screen.</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="case-slide annotated">
+              <div class="shots">
+                <div class="shot">
+                  <img class="screen" src="../images/dataly/dataly-desktop-chat.png" width="1440" height="1080"
+                       loading="lazy" decoding="async"
+                       alt="Dataly desktop Chat screen: recent conversations beside an assistant answer ranking datasets by May return with a bar chart and suggested follow-ups">
+                  <span class="hot" data-n="1" style="--x:85.6%; --y:19.8%; --w:10.6%; --h:3.6%" aria-hidden="true"></span>
+                  <span class="hot" data-n="2" style="--x:45%; --y:36.6%; --w:50.9%; --h:19.9%" aria-hidden="true"></span>
+                  <span class="hot" data-n="3" style="--x:44.8%; --y:57%; --w:28.8%; --h:4.2%" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="notes">
+                <div class="notes-head">
+                  <div class="eyebrow">Desktop · Chat</div>
+                  <h4 class="notes-title">Asking questions about the data</h4>
+                </div>
+                <ol class="notes-list">
+                  <li data-n="1"><strong>Scope tag</strong> <span>Shows which data the answer used.</span> <span class="why">Users can tell if the answer covers what they asked, which builds trust.</span></li>
+                  <li data-n="2"><strong>Answers as charts</strong> <span>Results come back as a chart, not a paragraph.</span> <span class="why">Faster to scan, and nothing new to learn to read it.</span></li>
+                  <li data-n="3"><strong>Suggested follow-ups</strong> <span>Next questions are one tap away, with a reminder to check key numbers.</span> <span class="why">Users keep exploring without typing and know to verify before acting.</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="case-slide annotated">
+              <div class="shots">
+                <div class="shot">
+                  <img class="screen" src="../images/dataly/dataly-desktop-account.png" width="1440" height="1080"
+                       loading="lazy" decoding="async"
+                       alt="Dataly desktop Account screen: profile summary, workspace storage, profile fields, notification toggles and security settings">
+                  <span class="hot" data-n="1" style="--x:44.5%; --y:33.2%; --w:51.6%; --h:6.8%" aria-hidden="true"></span>
+                  <span class="hot" data-n="2" style="--x:44.5%; --y:49.6%; --w:51.6%; --h:20.2%" aria-hidden="true"></span>
+                  <span class="hot" data-n="3" style="--x:17.6%; --y:58.6%; --w:23.9%; --h:14.2%" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="notes">
+                <div class="notes-head">
+                  <div class="eyebrow">Desktop · Account</div>
+                  <h4 class="notes-title">Managing account and preferences</h4>
+                </div>
+                <ol class="notes-list">
+                  <li data-n="1"><strong>Regional settings together</strong> <span>Currency, time zone and date format sit together.</span> <span class="why">Users set them in one go and see consistent figures everywhere.</span></li>
+                  <li data-n="2"><strong>Notification triggers</strong> <span>Each toggle says when it fires.</span> <span class="why">Users know what they are signing up for, so alerts stay useful.</span></li>
+                  <li data-n="3"><strong>Delete set apart</strong> <span>Delete workspace has its own red card.</span> <span class="why">An accidental, permanent click is much less likely.</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+          <h3 class="cs-group-title">Mobile</h3>
+          <div class="stage">
+            <div class="case-slide annotated">
+              <div class="shots">
+                <div class="shot">
+                  <img class="screen phone" src="../images/dataly/dataly-mobile-overview.png" width="390" height="1416"
+                       loading="lazy" decoding="async"
+                       alt="Dataly mobile dashboard: Quarter and Annual cards, the Investment curve, and dataset rates with bottom tab navigation">
+                  <span class="hot" data-n="1" style="--x:1.5%; --y:92.6%; --w:97%; --h:5%" aria-hidden="true"></span>
+                  <span class="hot" data-n="2" style="--x:5%; --y:56.4%; --w:90%; --h:30.5%" aria-hidden="true"></span>
+                </div>
+                <div class="shot">
+                  <img class="screen phone" src="../images/dataly/dataly-mobile-database.png" width="390" height="1237"
+                       loading="lazy" decoding="async"
+                       alt="Dataly mobile Database screen: search, All, Positive and Negative filters, and a card for each dataset's rate, return and update date">
+                  <span class="hot" data-n="3" style="--x:4.5%; --y:16.6%; --w:91%; --h:9%" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="notes">
+                <div class="notes-head">
+                  <div class="eyebrow">Mobile · Overview and Database</div>
+                  <h4 class="notes-title">Overview and database on mobile</h4>
+                </div>
+                <ol class="notes-list">
+                  <li data-n="1"><strong>Bottom tab bar</strong> <span>The same five sections as desktop, within thumb reach.</span> <span class="why">Easy one-handed use, and nothing to relearn.</span></li>
+                  <li data-n="2"><strong>Stacked rows</strong> <span>Table rows fold into two lines.</span> <span class="why">Nothing is cut and there is no sideways scrolling.</span></li>
+                  <li data-n="3"><strong>Search and filters up top</strong> <span>Full-width search and filters at the top.</span> <span class="why">Bigger tap targets, and users narrow the list before scrolling.</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="case-slide annotated">
+              <div class="shots">
+                <div class="shot">
+                  <img class="screen phone" src="../images/dataly/dataly-mobile-messages.png" width="390" height="1000"
+                       loading="lazy" decoding="async"
+                       alt="Dataly mobile Messages screen: a highlighted alert for Data Set 4 with quick actions, above a list of earlier messages">
+                  <span class="hot" data-n="1" style="--x:4.5%; --y:24.6%; --w:91%; --h:20.4%" aria-hidden="true"></span>
+                </div>
+                <div class="shot">
+                  <img class="screen phone" src="../images/dataly/dataly-mobile-chat.png" width="390" height="970"
+                       loading="lazy" decoding="async"
+                       alt="Dataly mobile Chat screen: the assistant ranking May returns with inline bars, suggested follow-ups and a question field">
+                  <span class="hot" data-n="2" style="--x:4.5%; --y:20.4%; --w:45.5%; --h:3.6%" aria-hidden="true"></span>
+                  <span class="hot" data-n="3" style="--x:4.5%; --y:59.8%; --w:91%; --h:19.4%" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="notes">
+                <div class="notes-head">
+                  <div class="eyebrow">Mobile · Messages and Chat</div>
+                  <h4 class="notes-title">Messages and chat on mobile</h4>
+                </div>
+                <ol class="notes-list">
+                  <li data-n="1"><strong>Pinned alert</strong> <span>The urgent alert is pinned with its actions.</span> <span class="why">What matters is handled first, without scrolling.</span></li>
+                  <li data-n="2"><strong>Scope tag</strong> <span>The same scope tag as desktop.</span> <span class="why">Answers read the same on every device.</span></li>
+                  <li data-n="3"><strong>Typing indicator</strong> <span>Shows the assistant is working after a tap.</span> <span class="why">Users don't tap twice or think the app has frozen.</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cs-next">
+          <div>
+            <div class="eyebrow" style="margin-bottom:12px">Next case study</div>
+            <a href="../relay/index.html">Relay: Broadcast Operations Console →</a>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <footer id="contact" class="contact">
+      <div class="wrap contact-inner">
+
+        <h2 class="contact-title">Have a logo or an interface <span class="accent-soft">to design?</span></h2>
+
+        <div class="d-flex flex-column gap-2 align-items-start">
+          <div class="contact-label">Email</div>
+          <a class="contact-email" href="mailto:jibran.siddiqui93@gmail.com">jibran.siddiqui93@gmail.com</a>
+        </div>
+
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/jibran-siddiqui-39b969236/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="../Jibran_Siddiqui_Resume.pdf" target="_blank" rel="noopener">Resume (PDF) ↗</a>
+        </div>
+
+        <div class="footer">
+          <span>© 2026 Jibran Siddiqui</span>
+          <a href="#top">Back to top</a>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <div class="modal fade viewer" id="image-viewer" tabindex="-1" aria-label="Image viewer" aria-hidden="true">
+    <button type="button" class="viewer-close" data-bs-dismiss="modal" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+        <path d="M3 3 L15 15 M15 3 L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </svg>
+    </button>
+    <button type="button" class="viewer-nav viewer-prev" aria-label="Previous image" hidden>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M12.5 4 6.5 10l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </button>
+    <button type="button" class="viewer-nav viewer-next" aria-label="Next image" hidden>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M7.5 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </button>
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content">
+        <div class="modal-body">
+          <img class="viewer-img" src="" alt="">
+          <p class="viewer-caption"></p>
+          <div class="viewer-count" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/site.js"></script>
+</body>
+</html>

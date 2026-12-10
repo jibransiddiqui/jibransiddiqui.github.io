@@ -44,6 +44,16 @@
   margin: 0;
 }
 
+.cs-note {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--body);
+  max-width: 760px;
+  margin-top: 20px;
+  padding-left: 16px;
+  border-left: 2px solid var(--project-accent);
+}
+
 .cs-lede {
   font-size: clamp(19px, 2vw, 24px);
   line-height: 1.45;

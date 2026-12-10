@@ -23,7 +23,7 @@ document.querySelectorAll('.case-slide.annotated').forEach(function (slide) {
 });
 // Click (or press Enter on) any project image to open it full size.
 (function () {
-  var selector = '.tile-media img, .feature-pane img, .case-slide:not(.cover-slide) img';
+  var selector = '.tile-media img, .feature-pane img, .case-slide:not(.cover-slide) img, .wire img';
   var modalEl  = document.getElementById('image-viewer');
   var bigImg   = modalEl.querySelector('.viewer-img');
   var caption  = modalEl.querySelector('.viewer-caption');

@@ -1457,6 +1457,52 @@ a.client:focus-visible {
   border-radius: 2px;
 }
 
+/* Core skills: the grouped list that used to sit on the resume */
+.skills {
+  max-width: 620px;
+  padding-top: 8px;
+}
+
+.skills-title {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.skills-list {
+  margin: 0;
+}
+
+.skills-list > div {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 6px 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.skills-list dt {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.skills-list dd {
+  margin: 0;
+  color: var(--body);
+}
+
+.skills-list dd.chips {
+  padding-top: 0;
+}
+
+@media (max-width: 560px) {
+  .skills-list > div { grid-template-columns: 1fr; }
+}
+
 
 /* =========================================================
    CONTACT + FOOTER

@@ -70,6 +70,8 @@ document.querySelectorAll('.case-slide.annotated').forEach(function (slide) {
     // Show it on the background it sits on in the page (the nearest one that isn't
     // transparent), so images with see-through backgrounds stay readable
     bigImg.style.background = backgroundBehind(img);
+    // Logos fill their image edge to edge, so give them room in the viewer
+    bigImg.classList.toggle('is-logo', !!img.closest('.tile-media, .feature-pane'));
     caption.textContent = img.alt;
 
     var many = group.length > 1;

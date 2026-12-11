@@ -1566,6 +1566,11 @@ a.client:focus-visible {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 }
 
+.viewer-img.is-logo {
+  box-sizing: border-box;
+  padding: clamp(24px, 6vw, 72px);
+}
+
 .viewer-caption {
   max-width: 800px;
   color: #D7DAE3;

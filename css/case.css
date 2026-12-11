@@ -412,6 +412,8 @@
   font-weight: 600;
 }
 
+.cs-wires.four { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 24px; }
+
 @media (max-width: 991.98px) {
   .cs-wires { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .wire.phone { grid-column: 1 / -1; display: grid; grid-template-columns: 160px 1fr; gap: 20px; align-items: center; }
@@ -419,6 +421,6 @@
 }
 
 @media (max-width: 767.98px) {
-  .cs-wires { grid-template-columns: 1fr; }
+  .cs-wires, .cs-wires.four { grid-template-columns: 1fr; }
   .wire.phone { grid-template-columns: 130px 1fr; }
 }

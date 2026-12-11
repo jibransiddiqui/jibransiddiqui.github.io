@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roomie case study | Jibran Siddiqui</title>
+  <meta name="description" content="Roomie, a UI/UX case study based on work at Evertz: a meeting room control app, from problem and users to early designs, key screens and outcome.">
+  <meta name="theme-color" content="#0D1117">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%233CC6E6'/%3E%3C/svg%3E">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jibransiddiqui.github.io/roomie/">
+  <meta property="og:title" content="Roomie: Meeting Room Control | Jibran Siddiqui">
+  <meta property="og:description" content="A UI/UX case study: one tap to start a meeting, with the room's display, camera, mic and lights on a wall panel and a phone.">
+  <meta property="og:image" content="https://jibransiddiqui.github.io/images/roomie/roomie-angled.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/case.css">
+</head>
+
+<body>
+  <div id="top" class="site case-page" style="--project-accent: #3CC6E6; --project-accent-soft: rgba(60, 198, 230, 0.16); --project-ink: #1A8FAD;">
+
+    <nav class="navbar navbar-expand-md py-2 site-nav">
+      <div class="container">
+        <a class="navbar-brand p-0 brand" href="../index.html">
+          <span class="brand-mark"></span>
+          Jibran Siddiqui
+        </a>
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#site-nav"
+                aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-md-end" id="site-nav">
+          <ul class="navbar-nav gap-md-4">
+            <li class="nav-item"><a class="nav-link" href="../index.html#ui-ux">UI/UX</a></li>
+            <li class="nav-item"><a class="nav-link" href="../index.html#experience">Experience</a></li>
+            <li class="nav-item"><a class="nav-link" href="../index.html#work">Logos</a></li>
+            <li class="nav-item"><a class="nav-link" href="../index.html#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="../Jibran_Siddiqui_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+
+      <!-- ================= HEADER ================= -->
+      <header class="wrap cs-hero">
+        <a class="cs-back" href="../index.html#ui-ux">
+          <svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          All work
+        </a>
+
+        <div class="eyebrow">Case study · UI/UX · Based on work at Evertz</div>
+
+        <div class="cs-brand" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <rect width="32" height="32" rx="9" fill="#3CC6E6"/>
+            <rect x="10.2" y="6.7" width="11.5" height="18.6" rx="3" fill="#0D1117"/>
+            <circle cx="18.6" cy="16.6" r="1.8" fill="#3CC6E6"/>
+          </svg>
+        </div>
+
+        <h1 class="cs-title">Roomie</h1>
+        <p class="cs-lede">
+          A meeting room control app: one tap starts the meeting and sets up the display, camera,
+          mic and lights, on the wall panel and on your phone.
+        </p>
+        <p class="cs-note">
+          Based on a room control app I designed at Evertz Microsystems. Names, data and product details have been
+          changed for confidentiality, and the concept has been reworked so it can be shown publicly.
+          The design thinking is the same.
+        </p>
+
+        <div class="cs-meta">
+          <div><div class="meta-label">Role</div><div>UI/UX Design</div></div>
+          <div><div class="meta-label">Platforms</div><div>Touch Panel and Mobile</div></div>
+          <div><div class="meta-label">Tools</div><div>Figma</div></div>
+          <div><div class="meta-label">Scope</div><div>UI/UX, Touch Design, Mobile Design</div></div>
+        </div>
+      </header>
+
+      <div class="wrap">
+        <div class="cs-cover">
+          <img src="../images/roomie/roomie-angled.jpg" width="2400" height="1808"
+               alt="Angled view of the Roomie screens: the in-meeting wall panel with volume and lights dials, the start screen, a video call, a new laptop prompt and the phone remote">
+        </div>
+      </div>
+
+      <div class="wrap">
+
+        <!-- ================= 01 THE PROBLEM ================= -->
+        <section class="cs-section" id="problem">
+          <div class="cs-label"><span class="cs-num">01</span><h2>The problem</h2></div>
+          <div class="cs-body">
+            <p class="big">
+              Meetings start late because the room takes too long to set up. Finding the right input,
+              the volume and the lights eats the first five minutes.
+              <br><br>How can we get anyone from walking in to presenting in under a minute?
+            </p>
+            <p>
+              Room control panels are usually built around the equipment: inputs, presets and names
+              only AV staff understand. Most people in the meeting just want their screen showing and
+              to be heard. When something doesn't work, they call IT and wait.
+            </p>
+            <p>
+              The original product let an installer set up a room's controls in five minutes.
+              Roomie looks at the other side: the person using the room, on the wall panel and on their phone.
+            </p>
+          </div>
+        </section>
+
+        <!-- ================= 02 WHO IT'S FOR ================= -->
+        <section class="cs-section" id="users">
+          <div class="cs-label"><span class="cs-num">02</span><h2>Who it's for</h2></div>
+          <div class="cs-body">
+            <p>
+              Three roles shaped the design. Each one points to a different part of the product.
+            </p>
+            <div class="cs-cards">
+              <div class="cs-card">
+                <span class="n">Leading the meeting</span>
+                <h3>The Presenter</h3>
+                <p class="quote">"I just need my laptop on the screen."</p>
+                <p>Plugs in and presents, often in a room they don't use every day. Shaped the start screen and device prompt.</p>
+              </div>
+              <div class="cs-card">
+                <span class="n">On the call</span>
+                <h3>The Call Host</h3>
+                <p class="quote">"Can they hear us, and who's talking?"</p>
+                <p>Runs video calls with people outside the room. Shaped the video call screen.</p>
+              </div>
+              <div class="cs-card">
+                <span class="n">Walking in</span>
+                <h3>The Drop-in</h3>
+                <p class="quote">"Is this room free, and can I use it?"</p>
+                <p>Needs a room for a quick chat without booking ahead. Shaped the room schedule and Find a room.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 03 PRINCIPLES ================= -->
+        <section class="cs-section" id="principles">
+          <div class="cs-label"><span class="cs-num">03</span><h2>Design principles</h2></div>
+          <div class="cs-body">
+            <p>
+              The rules that guided every decision.
+            </p>
+            <div class="cs-cards two">
+              <div class="cs-card">
+                <span class="n">01</span>
+                <h3>One tap to start</h3>
+                <p>Starting a meeting turns on everything the room needs. Nobody has to know what's behind the panel.</p>
+              </div>
+              <div class="cs-card">
+                <span class="n">02</span>
+                <h3>Name things the way people do</h3>
+                <p>Laptop and Room camera, not HDMI 1 and Input 3. The port is shown second, for when IT asks.</p>
+              </div>
+              <div class="cs-card">
+                <span class="n">03</span>
+                <h3>Readable from across the room</h3>
+                <p>Big dials and high contrast, so levels can be checked without walking up to the panel.</p>
+              </div>
+              <div class="cs-card">
+                <span class="n">04</span>
+                <h3>Always a way out</h3>
+                <p>Every setup step has a fallback, like the wireless code when a cable doesn't work, so the meeting doesn't stop.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 04 STRUCTURE ================= -->
+        <section class="cs-section" id="structure">
+          <div class="cs-label"><span class="cs-num">04</span><h2>Structure</h2></div>
+          <div class="cs-body">
+            <p>
+              Organised around the steps of a meeting: start the room, show your screen, run the call. The phone keeps
+              only the controls people reach for during a meeting.
+            </p>
+            <div class="cs-ia" role="img" aria-label="Information architecture: Roomie splits into Start, Sources, Room, Calls and Phone">
+              <div class="root">Roomie</div>
+              <div class="stem"></div>
+              <div class="branches">
+                <div class="node"><strong>Start</strong><ul><li>Room status</li><li>Set up for</li><li>Today's schedule</li></ul><span class="task">Is the room ready?</span></div>
+                <div class="node"><strong>Sources</strong><ul><li>Laptop</li><li>Wireless</li><li>Room camera</li></ul><span class="task">What's on screen?</span></div>
+                <div class="node"><strong>Room</strong><ul><li>Volume</li><li>Lights</li><li>Mic and camera</li></ul><span class="task">Can everyone see and hear?</span></div>
+                <div class="node"><strong>Calls</strong><ul><li>Join</li><li>People</li><li>Dial a number</li></ul><span class="task">Who's on the call?</span></div>
+                <div class="node"><strong>Phone</strong><ul><li>Find a room</li><li>Slides</li><li>Same controls</li></ul><span class="task">Can I control it from my seat?</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 05 EARLY DESIGNS ================= -->
+        <section class="cs-section" id="early-designs">
+          <div class="cs-label"><span class="cs-num">05</span><h2>Early designs</h2></div>
+          <div class="cs-body">
+            <p>
+              The original went through 14 versions. Four of them, redrawn as wireframes, show how the
+              controls went from a widget kit to one button and simple dials.
+            </p>
+          </div>
+        </section>
+
+        <div class="cs-wires four">
+            <figure class="wire">
+              <img src="../images/roomie/roomie-wire-builder.png" width="1920" height="1200" loading="lazy" alt="Early design wireframe of the widget kit: a tray of knob, slider, toggle and play widgets, a canvas with knobs, sliders, a 75% gauge, play controls and a list, and a dashed drop zone with a widget being dragged in">
+              <figcaption><strong>Widget kit</strong> The first version was a kit of knobs, sliders and toggles to build a panel from. Flexible, but too much for someone who just walked into a room.</figcaption>
+            </figure>
+            <figure class="wire">
+              <img src="../images/roomie/roomie-wire-power.png" width="1920" height="1200" loading="lazy" alt="Early design wireframe of the one-button screen: the time at the top, one large power button in the centre and a toolbar along the bottom">
+              <figcaption><strong>One button</strong> The next version cut it down to a single power button. This became Start meeting in Roomie.</figcaption>
+            </figure>
+            <figure class="wire">
+              <img src="../images/roomie/roomie-wire-radial.png" width="1920" height="1200" loading="lazy" alt="Early design wireframe of one dial per screen: a Lights title, one large ring dial at 40%, and the Phone and Volume screens either side">
+              <figcaption><strong>One dial per screen</strong> Each control got its own screen with one big dial. Easy to use, but switching between controls took too many taps.</figcaption>
+            </figure>
+            <figure class="wire">
+              <img src="../images/roomie/roomie-wire-dial.png" width="1920" height="1200" loading="lazy" alt="Early design wireframe of the shared dial: two round controls with mode icons at the top, one showing a volume ring at 75%, the other a grid of HD source buttons">
+              <figcaption><strong>Shared dial</strong> Volume, sources and the clock shared one dial. This led to putting the main controls side by side on one screen.</figcaption>
+            </figure>
+        </div>
+        <!-- ================= 06 SCREENS ================= -->
+        <section class="cs-section" id="screens">
+          <div class="cs-label"><span class="cs-num">06</span><h2>Key screens</h2></div>
+          <div class="cs-body">
+            <p>
+              Numbered markers point to the decisions behind each screen. Hover or tap a note to
+              highlight its marker; select a screen to see it full size.
+            </p>
+          </div>
+        </section>
+
+        <div class="cs-screens">
+          <h3 class="cs-group-title">Wall panel</h3>
+          <div class="stage">
+            <div class="case-slide annotated">
+              <div class="shots">
+                <div class="shot">
+                  <img class="screen" src="../images/roomie/roomie-start.jpg" width="1920" height="1200"
+                       loading="lazy" decoding="async"
+                       alt="Roomie wall panel start screen: Room 4B is free, a large Start meeting button, Presentation, Video call and Workshop setups, and today's room schedule">
+                  <span class="hot" data-n="1" style="--x:3.75%; --y:30.75%; --w:40.6%; --h:12%" aria-hidden="true"></span>
+                  <span class="hot" data-n="2" style="--x:3.75%; --y:54.75%; --w:40.6%; --h:17%" aria-hidden="true"></span>
+                  <span class="hot" data-n="3" style="--x:61.25%; --y:19.5%; --w:33.1%; --h:44.5%" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="notes">
+                <div class="notes-head">
+                  <div class="eyebrow">Wall panel · Start</div>
+                  <h4 class="notes-title">Starting a meeting</h4>
+                </div>
+                <ol class="notes-list">
+                  <li data-n="1"><strong>One button to start</strong> <span>Start meeting turns on everything the chosen setup needs, in one tap.</span> <span class="why">The room is ready in under a minute, so the meeting starts on time.</span></li>
+                  <li data-n="2"><strong>Set up for the meeting</strong> <span>Pick the type of meeting, not which devices to turn on.</span> <span class="why">People who don't know the equipment still get the right setup.</span></li>
+                  <li data-n="3"><strong>Room schedule</strong> <span>Shows if the room is free, until when, and who's next.</span> <span class="why">No walking in on a meeting, and drop-ins know how long they have.</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="case-slide annotated">
+              <div class="shots">
+                <div class="shot">
+                  <img class="screen" src="../images/roomie/roomie-meeting.jpg" width="1920" height="1200"
+                       loading="lazy" decoding="async"
+                       alt="Roomie wall panel during a meeting: a preview of the slide on screen from the laptop, source buttons, scene buttons, volume and lights dials, mic and camera toggles and upcoming video calls">
+                  <span class="hot" data-n="1" style="--x:3.75%; --y:14.5%; --w:56.25%; --h:50.6%" aria-hidden="true"></span>
+                  <span class="hot" data-n="2" style="--x:3.75%; --y:71%; --w:56.2%; --h:9%" aria-hidden="true"></span>
+                  <span class="hot" data-n="3" style="--x:63.1%; --y:12%; --w:33.1%; --h:37.5%" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="notes">
+                <div class="notes-head">
+                  <div class="eyebrow">Wall panel · In meeting</div>
+                  <h4 class="notes-title">Running the room</h4>
+                </div>
+                <ol class="notes-list">
+                  <li data-n="1"><strong>What's on screen</strong> <span>A live preview of the display, labelled with its source.</span> <span class="why">Presenters know what the room sees without turning around.</span></li>
+                  <li data-n="2"><strong>Sources by name</strong> <span>Laptop, Wireless and Room camera, with the port shown second.</span> <span class="why">Anyone can switch what's showing without knowing the wiring.</span></li>
+                  <li data-n="3"><strong>Dials with + and −</strong> <span>Volume and lights as big dials, with buttons for one step at a time.</span> <span class="why">Easy to hit on a wall panel, and the level reads from across the room.</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="case-slide annotated">
+              <div class="shots">
+                <div class="shot">
+                  <img class="screen" src="../images/roomie/roomie-device.jpg" width="1920" height="1200"
+                       loading="lazy" decoding="async"
+                       alt="Roomie wall panel with a New laptop connected prompt: MacBook Pro on HDMI 2, three green checks, a Show on screen button, Not now, and a wireless code fallback">
+                  <span class="hot" data-n="1" style="--x:30.5%; --y:21%; --w:39%; --h:22%" aria-hidden="true"></span>
+                  <span class="hot" data-n="2" style="--x:33.6%; --y:46%; --w:32.8%; --h:14.5%" aria-hidden="true"></span>
+                  <span class="hot" data-n="3" style="--x:33.6%; --y:76.25%; --w:32.8%; --h:3.75%" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="notes">
+                <div class="notes-head">
+                  <div class="eyebrow">Wall panel · New device</div>
+                  <h4 class="notes-title">Plugging in a laptop</h4>
+                </div>
+                <ol class="notes-list">
+                  <li data-n="1"><strong>Plug in, get asked</strong> <span>A new cable brings up one question: show it or not.</span> <span class="why">No input menus, and nothing jumps on screen until the presenter says so.</span></li>
+                  <li data-n="2"><strong>Checks in plain words</strong> <span>Cable, signal and sound, each ticked off.</span> <span class="why">If something isn't working, people can see which step failed.</span></li>
+                  <li data-n="3"><strong>A way out</strong> <span>If nothing shows, it gives the wireless code.</span> <span class="why">The meeting keeps going instead of waiting for IT.</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="case-slide annotated">
+              <div class="shots">
+                <div class="shot">
+                  <img class="screen" src="../images/roomie/roomie-call.jpg" width="1920" height="1200"
+                       loading="lazy" decoding="async"
+                       alt="Roomie wall panel during a video call: four video tiles with the speaker outlined, a Room is muted banner, call controls with a red Unmute and Leave call, and a People list">
+                  <span class="hot" data-n="1" style="--x:28.75%; --y:14%; --w:15.6%; --h:4.5%" aria-hidden="true"></span>
+                  <span class="hot" data-n="2" style="--x:3.75%; --y:84%; --w:65.6%; --h:12%" aria-hidden="true"></span>
+                  <span class="hot" data-n="3" style="--x:71.25%; --y:11%; --w:25%; --h:85%" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="notes">
+                <div class="notes-head">
+                  <div class="eyebrow">Wall panel · Video call</div>
+                  <h4 class="notes-title">Running a video call</h4>
+                </div>
+                <ol class="notes-list">
+                  <li data-n="1"><strong>Mute you can't miss</strong> <span>When the room is muted it shows on the video, in the People list and on a red Unmute button.</span> <span class="why">Nobody talks for a minute before realising the other side can't hear.</span></li>
+                  <li data-n="2"><strong>Same controls every call</strong> <span>Five controls in the same order, with Leave call in red and set apart.</span> <span class="why">People find them without looking, and nobody ends a call by accident.</span></li>
+                  <li data-n="3"><strong>Who's on the call</strong> <span>Shows who's speaking and who's muted, with Invite by phone below.</span> <span class="why">The room can see who's there and add someone without a laptop.</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="cs-group-title">Mobile</h3>
+          <div class="stage">
+            <div class="case-slide annotated">
+              <div class="shots">
+                <div class="shot">
+                  <img class="screen phone" src="../images/roomie/roomie-mobile-remote.webp" width="780" height="1688"
+                       loading="lazy" decoding="async"
+                       alt="Roomie phone remote for Room 4B: the slide on screen with Previous and Next slide buttons, volume and lights sliders, mic and camera toggles, scenes and End meeting">
+                  <span class="hot" data-n="1" style="--x:5.1%; --y:15.2%; --w:89.7%; --h:18%" aria-hidden="true"></span>
+                  <span class="hot" data-n="2" style="--x:5.1%; --y:35%; --w:89.7%; --h:36.5%" aria-hidden="true"></span>
+                </div>
+                <div class="shot">
+                  <img class="screen phone" src="../images/roomie/roomie-mobile-find.webp" width="780" height="1688"
+                       loading="lazy" decoding="async"
+                       alt="Roomie phone Find a room screen: a six-character room code entry, Scan QR code, and nearby rooms with free and busy status">
+                  <span class="hot" data-n="3" style="--x:5.1%; --y:16.6%; --w:89.7%; --h:22.7%" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="notes">
+                <div class="notes-head">
+                  <div class="eyebrow">Mobile · Remote and Find a room</div>
+                  <h4 class="notes-title">Controlling the room from a phone</h4>
+                </div>
+                <ol class="notes-list">
+                  <li data-n="1"><strong>Slides from your seat</strong> <span>Previous and Next control the laptop that's presenting.</span> <span class="why">Presenters can move around the room instead of standing by the laptop.</span></li>
+                  <li data-n="2"><strong>Same controls as the panel</strong> <span>Volume, lights, mic, camera and scene, in the same colours as the wall panel.</span> <span class="why">Nothing to relearn between the panel and a phone.</span></li>
+                  <li data-n="3"><strong>Join with the room code</strong> <span>Type the code shown in the room or scan the QR code.</span> <span class="why">No pairing or setup, and only people in the room can control it.</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 07 OUTCOME ================= -->
+        <section class="cs-section" id="outcome">
+          <div class="cs-label"><span class="cs-num">07</span><h2>Outcome</h2></div>
+          <div class="cs-body">
+            <p>
+              What the design was built to improve. Results from the original product can't be shared.
+            </p>
+            <div class="cs-cards two">
+              <div class="cs-card">
+                <span class="n">01</span>
+                <h3>Meetings start on time</h3>
+                <p>One tap sets up the display, camera, mic and lights, so the first minutes go to the meeting, not the equipment.</p>
+              </div>
+              <div class="cs-card">
+                <span class="n">02</span>
+                <h3>Fewer calls to IT</h3>
+                <p>Device names, plain checks and a wireless fallback let people fix the common problems themselves.</p>
+              </div>
+              <div class="cs-card">
+                <span class="n">03</span>
+                <h3>Nothing to learn</h3>
+                <p>Rooms are set up by type of meeting, not by device, so first-time users get the right setup.</p>
+              </div>
+              <div class="cs-card">
+                <span class="n">04</span>
+                <h3>Control from your seat</h3>
+                <p>The phone has the same controls as the panel, so presenters aren't stuck at the wall.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="cs-next">
+          <div>
+            <div class="eyebrow" style="margin-bottom:12px">Next case study</div>
+            <a href="../dataly/index.html">Dataly: Finance Analytics Dashboard →</a>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <footer id="contact" class="contact">
+      <div class="wrap contact-inner">
+
+        <h2 class="contact-title">Hiring a UI/UX designer, or <span class="accent-soft">have a project in mind?</span></h2>
+
+        <div class="d-flex flex-column gap-2 align-items-start">
+          <div class="contact-label">Email</div>
+          <a class="contact-email" href="mailto:jibran.siddiqui93@gmail.com">jibran.siddiqui93@gmail.com</a>
+        </div>
+
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/jibran-siddiqui-39b969236/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="../Jibran_Siddiqui_Resume.pdf" target="_blank" rel="noopener">Resume (PDF) ↗</a>
+        </div>
+
+        <div class="footer">
+          <span>© 2026 Jibran Siddiqui</span>
+          <a href="#top">Back to top</a>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <div class="modal fade viewer" id="image-viewer" tabindex="-1" aria-label="Image viewer" aria-hidden="true">
+    <button type="button" class="viewer-close" data-bs-dismiss="modal" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+        <path d="M3 3 L15 15 M15 3 L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </svg>
+    </button>
+    <button type="button" class="viewer-nav viewer-prev" aria-label="Previous image" hidden>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M12.5 4 6.5 10l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </button>
+    <button type="button" class="viewer-nav viewer-next" aria-label="Next image" hidden>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M7.5 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </button>
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content">
+        <div class="modal-body">
+          <img class="viewer-img" src="" alt="">
+          <p class="viewer-caption"></p>
+          <div class="viewer-count" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/site.js"></script>
+</body>
+</html>

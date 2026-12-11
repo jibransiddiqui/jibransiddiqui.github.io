@@ -335,7 +335,6 @@
 .stage .notes-list .why { color: var(--ink); }
 .stage .notes-list .why::before { color: var(--project-ink); }
 
-.stage .case-slide-label { display: none; }
 
 /* ---------- Next project ---------- */
 .cs-next {

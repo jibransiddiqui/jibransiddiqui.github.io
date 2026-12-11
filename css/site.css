@@ -131,14 +131,7 @@ h1, h2, h3, p {
 
 
 /* --- Images --- */
-img.contain {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  display: block;
-}
+
 
 img.cover {
   width: 100%;
@@ -977,44 +970,7 @@ img.cover {
 }
 
 
-/* Logo Design: outline only, no fill, so the logos carry the colour */
-#work .panel {
-  background: transparent;
-  border-color: #C9CDD8;
-}
-
-#work .feature-media {
-  background: transparent;
-  border-bottom: 0;
-}
-
 /* --- Featured (wide) cards --- */
-
-/* The 1px gap shows the dark background through as a divider,
-   whether the panes sit side by side or stack. */
-.feature-media {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1px;
-  background: var(--card-border);
-  border-bottom: 1px solid var(--card-border);
-}
-
-.feature-pane {
-  min-width: 0;
-  height: 380px;
-  background: var(--card-media);
-  box-sizing: border-box;
-  padding: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;   /* keeps the hover zoom inside the pane */
-}
-
-.pane-narrow {
-  flex: 1 1 300px;
-}
 
 
 .feature-body {
@@ -1053,164 +1009,6 @@ img.cover {
   }
 }
 
-
-/* --- Grid tiles --- */
-.tile {
-  flex: 1 1 100%;
-  min-width: 0;
-}
-
-.tile-media {
-  height: 240px;
-  background: var(--card-media);
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-
-.tile-title {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 28px;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-}
-
-
-/* --- Logo cards with the details laid on the colour --- */
-/* Small cards: logo in the upper area, name and details along the bottom */
-.tile-media.has-info {
-  height: 320px;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: flex-start;
-  color: var(--ink);
-}
-
-.logo-stage {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px 28px 4px;
-}
-
-.tile-info {
-  padding: 0 24px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.tile-info .tile-title {
-  font-size: 22px;
-  margin: 0;
-}
-
-.info-meta {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.7;
-}
-
-/* Featured card: details on the left, logo on the right (like the UI/UX covers) */
-.feature-pane.brand-pane {
-  height: 400px;
-  justify-content: space-between;
-  gap: 32px;
-  padding: 40px clamp(32px, 6%, 80px);
-  color: var(--ink);
-}
-
-.brand-info {
-  flex: 0 1 440px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.brand-info .meta {
-  margin-top: 14px;
-}
-
-.brand-pane img {
-  flex: 0 1 auto;
-  min-width: 0;
-  max-width: 52%;
-}
-
-@media (max-width: 767.98px) {
-  .feature-pane.brand-pane {
-    height: auto;
-    flex-direction: column-reverse;
-    align-items: stretch;
-    padding: 28px 24px 26px;
-  }
-
-  .brand-info {
-    flex: none;
-  }
-
-  .brand-pane img {
-    align-self: center;
-    max-width: 100%;
-    max-height: 220px;
-  }
-}
-
-
-/* --- Logo hover zoom (all project cards) --- */
-/* A slow ease-out that glides into place instead of stopping abruptly.
-   will-change + backface-visibility keep the image on the GPU so it
-   doesn't jitter or blur-shift while scaling. */
-.tile-media img,
-.feature-pane img {
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-  backface-visibility: hidden;
-  transform: translateZ(0) scale(1);
-}
-
-.panel:hover .tile-media img,
-.panel:hover .feature-pane img {
-  transform: translateZ(0) scale(1.1);
-}
-
-
-/* --- Company logos (under Experience) --- */
-.client {
-  display: flex;
-  align-items: center;
-  padding: 4px 0;
-}
-
-/* Logos sit in greyscale and come into full colour on hover.
-   A fixed height keeps SVG logos from collapsing in the row. */
-.client img {
-  height: 32px;
-  width: auto;
-  filter: grayscale(1);
-  opacity: 0.7;
-  transition: filter 0.4s ease, opacity 0.4s ease;
-}
-
-.client:hover img,
-.client:focus-visible img {
-  filter: none;
-  opacity: 1;
-}
-
-a.client:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-}
 
 /* =========================================================
    EXPERIENCE
@@ -1283,91 +1081,6 @@ a.client:focus-visible {
   .tl-item .job-dates { padding-top: 0; }
 }
 
-/* Freelance projects: a smaller timeline inside the Freelance role */
-.tl-sub {
-  list-style: none;
-  margin: 12px 0 0;
-  padding: 0 0 0 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-/* Year on the left; project name with its type underneath */
-.tl-sub li {
-  position: relative;
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  column-gap: 16px;
-  row-gap: 2px;
-  align-items: baseline;
-}
-
-.tl-sub li:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: -22px;
-  top: 12px;
-  bottom: -28px;
-  width: 2px;
-  background: var(--line);
-}
-
-.tl-sub li::before {
-  z-index: 1;
-  content: "";
-  position: absolute;
-  left: -26px;
-  top: 7px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--white);
-  border: 2px solid var(--muted);
-}
-
-.tl-sub-year {
-  flex: 0 0 40px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.tl-sub-name {
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.tl-sub-what {
-  grid-column: 2;
-  font-size: 14px;
-  color: var(--body);
-}
-
-/* Companies I've worked with, under the timeline: logos only, no boxes */
-.exp-clients {
-  margin-top: 40px;
-  padding-top: 32px;
-  border-top: 1px solid var(--line);
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.exp-clients-label {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.client-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 32px 64px;
-}
 
 .job-dates {
   font-family: var(--font-mono);
@@ -1754,6 +1467,5 @@ a.client:focus-visible {
 .cover-brand.on-light .case-link.on-cover { color: #151A24; }
 .case-hero:hover .cover-brand.on-light .case-link.on-cover { color: #EE5E2A; }
 .case-hero:hover .case-link.on-cover { color: var(--note-accent, #42E6AC); }
-/* Section order: UI/UX, Experience, Logos, About */
+/* Section order: UI/UX, Experience, About */
 .ui-section + .experience { border-top: 0; }
-#work + #about { border-top: 1px solid var(--line); }

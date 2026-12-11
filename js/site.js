@@ -23,7 +23,7 @@ document.querySelectorAll('.case-slide.annotated').forEach(function (slide) {
 });
 // Click (or press Enter on) any project image to open it full size.
 (function () {
-  var selector = '.tile-media img, .feature-pane img, .case-slide:not(.cover-slide) img, .wire img';
+  var selector = '.case-slide:not(.cover-slide) img, .wire img';
   var modalEl  = document.getElementById('image-viewer');
   var bigImg   = modalEl.querySelector('.viewer-img');
   var caption  = modalEl.querySelector('.viewer-caption');
@@ -43,8 +43,8 @@ document.querySelectorAll('.case-slide.annotated').forEach(function (slide) {
   var group    = [];   // the images you can step through
   var index    = 0;
 
-  // Images in the same case-study carousel step together; every other
-  // project image (logos, featured work) forms one group of its own.
+  // Images in the same case-study carousel step together; any other
+  // project images form one group of their own.
   function groupFor(img) {
     var carousel = img.closest('.case-carousel');
     var all = Array.prototype.slice.call(document.querySelectorAll(selector));
@@ -54,12 +54,22 @@ document.querySelectorAll('.case-slide.annotated').forEach(function (slide) {
     });
   }
 
+  function backgroundBehind(el) {
+    for (var node = el.parentElement; node; node = node.parentElement) {
+      var bg = getComputedStyle(node);
+      if (bg.backgroundImage !== 'none') return bg.backgroundImage;
+      if (bg.backgroundColor && bg.backgroundColor !== 'transparent' &&
+          !/rgba\(.*,\s*0\)$/.test(bg.backgroundColor)) return bg.backgroundColor;
+    }
+    return '#FFFFFF';
+  }
+
   function show(img, direction) {
     bigImg.src = img.currentSrc || img.src;
     bigImg.alt = img.alt;
-    // Show it on the same background as its card (keeps transparent logos visible)
-    var bg = getComputedStyle(img.closest('.tile-media, .feature-pane, .case-slide') || img.parentElement);
-    bigImg.style.background = bg.backgroundImage !== 'none' ? bg.backgroundImage : bg.backgroundColor;
+    // Show it on the background it sits on in the page (the nearest one that isn't
+    // transparent), so images with see-through backgrounds stay readable
+    bigImg.style.background = backgroundBehind(img);
     caption.textContent = img.alt;
 
     var many = group.length > 1;

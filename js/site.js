@@ -23,7 +23,7 @@ document.querySelectorAll('.case-slide.annotated').forEach(function (slide) {
 });
 // Click (or press Enter on) any project image to open it full size.
 (function () {
-  var selector = '.case-slide:not(.cover-slide) img, .wire img';
+  var selector = '.tile-media img, .feature-pane img, .case-slide:not(.cover-slide) img, .wire img';
   var modalEl  = document.getElementById('image-viewer');
   var bigImg   = modalEl.querySelector('.viewer-img');
   var caption  = modalEl.querySelector('.viewer-caption');
@@ -43,8 +43,8 @@ document.querySelectorAll('.case-slide.annotated').forEach(function (slide) {
   var group    = [];   // the images you can step through
   var index    = 0;
 
-  // Images in the same case-study carousel step together; any other
-  // project images form one group of their own.
+  // Images in the same case-study carousel step together; every other
+  // project image (logos, featured work) forms one group of its own.
   function groupFor(img) {
     var carousel = img.closest('.case-carousel');
     var all = Array.prototype.slice.call(document.querySelectorAll(selector));

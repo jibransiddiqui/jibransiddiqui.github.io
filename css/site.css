@@ -998,6 +998,17 @@ img.cover {
 }
 
 
+/* Logo Design: outline only, no fill, so the logos carry the colour */
+#work .panel {
+  background: transparent;
+  border-color: #C9CDD8;
+}
+
+#work .feature-media {
+  background: transparent;
+  border-bottom: 0;
+}
+
 /* --- Featured (wide) cards --- */
 
 /* The 1px gap shows the dark background through as a divider,
@@ -1303,12 +1314,14 @@ a.client:focus-visible {
   padding: 8px 0 0;
 }
 
-.timeline::before {
+/* The line is drawn per item, from this dot's centre to the next one's,
+   so it starts and ends exactly at the first and last dots. */
+.tl-item:not(:last-child)::after {
   content: "";
   position: absolute;
   left: 231px;
-  top: 48px;
-  bottom: 56px;
+  top: 49px;
+  bottom: -49px;
   width: 2px;
   background: var(--line);
 }
@@ -1323,6 +1336,7 @@ a.client:focus-visible {
 
 .tl-item::before {
   content: "";
+  z-index: 1;
   position: absolute;
   left: 225px;
   top: 42px;
@@ -1348,10 +1362,71 @@ a.client:focus-visible {
 }
 
 @media (max-width: 767.98px) {
-  .timeline::before { left: 6px; top: 40px; bottom: 48px; }
+  .tl-item:not(:last-child)::after { left: 6px; top: 37px; bottom: -37px; }
   .tl-item { grid-template-columns: 1fr; row-gap: 6px; padding: 24px 0 24px 36px; }
   .tl-item::before { left: 0; top: 30px; }
   .tl-item .job-dates { padding-top: 0; }
+}
+
+/* Freelance projects: a smaller timeline inside the Freelance role */
+.tl-sub {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0 0 0 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Year on the left; project name with its type underneath */
+.tl-sub li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 16px;
+  row-gap: 2px;
+  align-items: baseline;
+}
+
+.tl-sub li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 12px;
+  bottom: -28px;
+  width: 2px;
+  background: var(--line);
+}
+
+.tl-sub li::before {
+  z-index: 1;
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 7px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 2px solid var(--muted);
+}
+
+.tl-sub-year {
+  flex: 0 0 40px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.tl-sub-name {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.tl-sub-what {
+  grid-column: 2;
+  font-size: 14px;
+  color: var(--body);
 }
 
 /* Companies I've worked with, under the timeline: logos only, no boxes */

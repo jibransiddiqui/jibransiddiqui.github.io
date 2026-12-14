@@ -13,7 +13,6 @@ Static site with no build step. Open `index.html` in a browser. Bootstrap and th
 - `css/case.css`: case study pages only
 - `js/site.js`: carousels, annotated screens, image viewer, smooth scrolling
 - `images/`: logo project images, site icons, portrait and share card. Each case study has its own folder, `images/hero/` holds the animated hero cards and `images/clients/` the company logos.
-- `Jibran_Siddiqui_Resume.pdf`: resume, printed from a separate HTML source
 
 ## Publishing
 Commit and push to `main`. GitHub Pages updates the live site about a minute later.

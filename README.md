@@ -1,6 +1,6 @@
 # jibransiddiqui.github.io
 
-Portfolio of Jibran Siddiqui, UI/UX & Product Designer for enterprise SaaS. Live at https://jibransiddiqui.github.io/
+Portfolio of Jibran Siddiqui, UI/UX & Product Designer. Live at https://jibransiddiqui.github.io/
 
 Static site with no build step. Open `index.html` in a browser. Bootstrap and the fonts load from the internet.
 

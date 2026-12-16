@@ -64,7 +64,7 @@
 
 .cs-meta {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   margin-top: 48px;
   padding-top: 24px;
@@ -74,6 +74,9 @@
 }
 
 .cs-meta .meta-label { margin-bottom: 6px; }
+
+/* "My role" gets its own full-width row above the other details */
+.cs-role { grid-column: 1 / -1; }
 
 .cs-cover {
   border-radius: 12px;

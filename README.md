@@ -11,7 +11,7 @@ Static site with no build step. Open `index.html` in a browser. Bootstrap and th
 ## Files
 - `css/site.css`: shared styles. Colours and fonts are in the TOKENS block at the top.
 - `css/case.css`: case study pages only
-- `js/site.js`: carousels, annotated screens, image viewer, smooth scrolling
+- `js/site.js`: annotated screens, image viewer, smooth scrolling
 - `images/`: logo project images, site icons, portrait and share card. Each case study has its own folder, `images/hero/` holds the animated hero cards and `images/clients/` the company logos.
 
 ## Publishing

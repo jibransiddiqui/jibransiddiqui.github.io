@@ -1,10 +1,5 @@
 // Shared behaviour for every page of the site
 
-// Start the case-study carousels now, so swiping works before any arrow is tapped
-document.querySelectorAll('.case-carousel').forEach(function (el) {
-  bootstrap.Carousel.getOrCreateInstance(el, { touch: true });
-});
-
 // Annotated screens: hovering (or tapping) a note lights up its box on the screen
 document.querySelectorAll('.case-slide.annotated').forEach(function (slide) {
   function set(n) {
@@ -43,17 +38,6 @@ document.querySelectorAll('.case-slide.annotated').forEach(function (slide) {
   var group    = [];   // the images you can step through
   var index    = 0;
 
-  // Images in the same case-study carousel step together; every other
-  // project image (logos, featured work) forms one group of its own.
-  function groupFor(img) {
-    var carousel = img.closest('.case-carousel');
-    var all = Array.prototype.slice.call(document.querySelectorAll(selector));
-    return all.filter(function (other) {
-      return carousel ? other.closest('.case-carousel') === carousel
-                      : !other.closest('.case-carousel');
-    });
-  }
-
   function backgroundBehind(el) {
     for (var node = el.parentElement; node; node = node.parentElement) {
       var bg = getComputedStyle(node);
@@ -88,7 +72,7 @@ document.querySelectorAll('.case-slide.annotated').forEach(function (slide) {
   }
 
   function open(img) {
-    group = groupFor(img);
+    group = Array.prototype.slice.call(document.querySelectorAll(selector));
     index = Math.max(0, group.indexOf(img));
     show(img, 0);
     modal.show();
@@ -103,7 +87,7 @@ document.querySelectorAll('.case-slide.annotated').forEach(function (slide) {
   prevBtn.addEventListener('click', function () { step(-1); });
   nextBtn.addEventListener('click', function () { step(1); });
 
-  // A swipe across a carousel shouldn't also count as a tap that opens the viewer
+  // A drag or swipe that ends on an image shouldn't count as a tap that opens the viewer
   var downX = 0, downY = 0;
   document.addEventListener('pointerdown', function (e) { downX = e.clientX; downY = e.clientY; }, true);
 
@@ -137,16 +121,6 @@ document.querySelectorAll('.case-slide.annotated').forEach(function (slide) {
       e.preventDefault();
       open(e.target);
     }
-  });
-
-  // On closing, move the carousel underneath to the image you ended on
-  modalEl.addEventListener('hide.bs.modal', function () {
-    var img = group[index];
-    var carousel = img && img.closest('.case-carousel');
-    if (!carousel) return;
-    var items = Array.prototype.slice.call(carousel.querySelectorAll('.carousel-item'));
-    var slide = items.indexOf(img.closest('.carousel-item'));
-    if (slide > -1) bootstrap.Carousel.getOrCreateInstance(carousel).to(slide);
   });
 
   // Clear the image after closing so the old one doesn't flash next time

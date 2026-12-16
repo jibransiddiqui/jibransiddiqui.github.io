@@ -425,26 +425,16 @@ img.cover {
 /* =========================================================
    UI/UX CASE STUDIES
    Each project is an <article class="panel case">:
-   an image carousel (cover image first, then the screens),
+   a cover image that links to the case study page,
    then the text + meta row (images first, text last, like the other cards).
    ========================================================= */
 .ui-section {
   border-bottom: 1px solid var(--line);
 }
 
-/* Image carousel at the top of a case study (Bootstrap carousel).
-   Slide 1 is the cover image; the rest are screens shown whole. */
 /* Space between stacked case studies */
 .case + .case {
   margin-top: 28px;
-}
-
-/* Each carousel sets --case-bg to match its project's UI background */
-.case-carousel {
-  --case-bg: #0E121A;       /* default: the Dataly UI background */
-  --stage-bg: #252C3A;      /* lighter backdrop behind the screens, so dark UIs stand out */
-  background: var(--stage-bg);
-  border-bottom: 1px solid var(--card-border);
 }
 
 .case-slide {
@@ -456,41 +446,6 @@ img.cover {
   padding: 32px 88px 56px;  /* room for the arrows and the dots */
   box-sizing: border-box;
   background: var(--stage-bg);
-}
-
-/* Slide animation: a smoother, slightly longer slide than Bootstrap's default,
-   and the incoming screens drift in and settle. */
-.case-carousel .carousel-item {
-  transition: transform 0.42s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-.case-carousel .carousel-item img {
-  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease;
-}
-
-.case-carousel .carousel-item-next:not(.carousel-item-start) img,
-.case-carousel .carousel-item-prev:not(.carousel-item-end) img {
-  transform: scale(0.96);
-  opacity: 0.4;
-}
-
-/* With "reduce motion" on (e.g. Windows animation effects off), keep the
-   slide, since it shows where you are, but make it quicker and drop the drift.
-   Bootstrap turns the slide off in this mode, so it is restored here. */
-@media (prefers-reduced-motion: reduce) {
-  .case-carousel .carousel-item {
-    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-  }
-
-  .case-carousel .carousel-item img {
-    transition: none;
-  }
-
-  .case-carousel .carousel-item-next:not(.carousel-item-start) img,
-  .case-carousel .carousel-item-prev:not(.carousel-item-end) img {
-    transform: none;
-    opacity: 1;
-  }
 }
 
 /* Cover slide fills the frame edge to edge */
@@ -531,11 +486,6 @@ img.cover {
    A screen (or two phones) with numbered highlight boxes, beside notes that
    explain the design. Box positions are % of the image: --x --y --w --h.
    Hovering or tapping a note lights up its box. */
-.case-carousel {
-  --note-accent: #42E6AC;                  /* Dataly green; Relay sets orange */
-  --note-accent-soft: rgba(66, 230, 172, 0.14);
-}
-
 .case-slide.annotated {
   --shot-h: 512px;
   gap: 36px;
@@ -701,12 +651,6 @@ img.cover {
     width: 100%;
     max-width: 560px;
   }
-
-  /* keep the arrows level with the screen, not the middle of the notes */
-  .case .case-carousel .carousel-control-prev,
-  .case .case-carousel .carousel-control-next {
-    top: 198px;
-  }
 }
 
 @media (max-width: 767.98px) {
@@ -730,11 +674,6 @@ img.cover {
   .notes-title { font-size: 19px; }
   .notes-list li { font-size: 13px; }
   .notes-list strong { font-size: 14px; }
-
-  .case .case-carousel .carousel-control-prev,
-  .case .case-carousel .carousel-control-next {
-    top: 150px;
-  }
 }
 /* Product logo and name laid over a cover image, middle-left,
    on a soft scrim so it reads over the busy screens */
@@ -839,10 +778,6 @@ img.cover {
   .case.has-cover-info .feature-body {
     display: none;
   }
-
-  .case.has-cover-info .case-carousel {
-    border-bottom: 0;
-  }
 }
 
 @media (max-width: 767.98px) {
@@ -860,10 +795,8 @@ img.cover {
   }
 }
 
-/* Round arrow buttons: one look for the case-study carousels and the image viewer.
+/* Round arrow buttons: used by the image viewer.
    --btn-size sets the circle, --icon-size the chevron (both smaller on phones). */
-.case-carousel .carousel-control-prev,
-.case-carousel .carousel-control-next,
 .viewer-nav,
 .viewer-close {
   --btn-size: 44px;
@@ -882,8 +815,6 @@ img.cover {
   transition: background 0.2s ease;
 }
 
-.case-carousel .carousel-control-prev svg,
-.case-carousel .carousel-control-next svg,
 .viewer-nav svg,
 .viewer-close svg {
   display: block;
@@ -891,10 +822,6 @@ img.cover {
   height: var(--icon-size);
 }
 
-.case-carousel .carousel-control-prev:hover,
-.case-carousel .carousel-control-next:hover,
-.case-carousel .carousel-control-prev:focus-visible,
-.case-carousel .carousel-control-next:focus-visible,
 .viewer-nav:hover,
 .viewer-nav:focus-visible,
 .viewer-close:hover,
@@ -902,18 +829,8 @@ img.cover {
   background: rgba(14, 18, 26, 0.95);
 }
 
-.case-carousel .carousel-control-prev,
-.case-carousel .carousel-control-next {
-  top: 50%;
-  bottom: auto;
-  transform: translateY(-50%);
-  margin: 0 20px;
-}
-
 /* Phones: you can swipe, so every arrow and the close button shrink and step back */
 @media (max-width: 767.98px) {
-  .case-carousel .carousel-control-prev,
-  .case-carousel .carousel-control-next,
   .viewer-nav,
   .viewer-close {
     --btn-size: 32px;
@@ -921,30 +838,6 @@ img.cover {
     background: rgba(14, 18, 26, 0.5);
     border-color: rgba(255, 255, 255, 0.12);
   }
-
-  .case-carousel .carousel-control-prev,
-  .case-carousel .carousel-control-next {
-    margin: 0 6px;
-  }
-}
-
-/* Small round dots */
-.case-carousel .carousel-indicators {
-  margin-bottom: 18px;
-}
-
-.case-carousel .carousel-indicators [data-bs-target] {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: 0;
-  margin: 0 4px;
-  background: #fff;
-  opacity: 0.4;
-}
-
-.case-carousel .carousel-indicators .active {
-  opacity: 1;
 }
 
 @media (max-width: 767.98px) {
@@ -956,10 +849,6 @@ img.cover {
 
   .case-slide img.screen.phone {
     max-width: calc(50% - 8px);
-  }
-
-  .case-carousel .carousel-indicators {
-    margin-bottom: 14px;
   }
 }
 
@@ -1396,7 +1285,7 @@ a.client:focus-visible {
   border-radius: 2px;
 }
 
-/* Core skills: the grouped list that used to sit on the resume */
+/* Core skills: the grouped list in the About section */
 .skills {
   max-width: 620px;
   padding-top: 8px;

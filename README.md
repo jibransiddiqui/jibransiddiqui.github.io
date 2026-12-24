@@ -6,7 +6,7 @@ Static site with no build step. Open `index.html` in a browser. Bootstrap and th
 
 ## Pages
 - `index.html`: home (case studies, experience, logo design, about, contact)
-- `dataly/`, `relay/`, `roomie/`: case studies
+- `dataly/`, `grandville/`, `relay/`, `roomie/`: case studies
 
 ## Files
 - `css/site.css`: shared styles. Colours and fonts are in the TOKENS block at the top.

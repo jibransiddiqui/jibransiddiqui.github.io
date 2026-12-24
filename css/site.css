@@ -713,6 +713,14 @@ img.cover {
   text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
 }
 
+/* A client logo in place of the product mark and name */
+.case-slide.cover-slide img.cover-wordmark {
+  width: clamp(140px, 24vw, 300px);
+  height: auto;
+  object-fit: contain;
+  transform: none !important;   /* the cover image zooms on hover; the logo stays put */
+}
+
 /* Project details on the cover (wider screens; phones keep them below) */
 .cover-info {
   display: flex;

@@ -803,6 +803,27 @@ img.cover {
   }
 }
 
+/* Tidy cover: screens sit in their own space, so the text never runs over them.
+   Below 992px the logo goes above the screens and the details move under the cover. */
+.tidy-cover .case-slide.cover-slide { background: #2B2B2A; }
+.tidy-cover .cover-brand { background: none; }
+.tidy-cover .cover-brand-mark { width: 100%; }
+
+@media (min-width: 992px) {
+  .tidy-cover .case-slide.cover-slide img:not(.cover-wordmark) { object-position: right center; }
+  .tidy-cover .cover-info { max-width: 500px; }
+  .tidy-cover .cover-desc { max-width: min(430px, 38vw); }
+}
+
+@media (max-width: 991.98px) {
+  .tidy-cover .case-slide.cover-slide { height: auto; aspect-ratio: 4 / 3; }
+  .tidy-cover picture { display: block; width: 100%; height: 100%; }
+  .tidy-cover .cover-info { display: none; }
+  .tidy-cover .cover-brand { justify-content: flex-start; padding: 9.5% 7%; }
+  .tidy-cover .case-slide.cover-slide img.cover-wordmark { width: clamp(130px, 34%, 300px); }
+  .case.has-cover-info.tidy-cover .feature-body { display: flex; }
+}
+
 /* Round arrow buttons: used by the image viewer.
    --btn-size sets the circle, --icon-size the chevron (both smaller on phones). */
 .viewer-nav,

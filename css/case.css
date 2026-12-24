@@ -427,6 +427,9 @@
   .wire.phone { grid-template-columns: 130px 1fr; }
 }
 
+/* Cover with whole screens side by side: never cropped */
+.cs-cover.whole { aspect-ratio: 2400 / 1300; background: #2B2B2A; }
+
 /* ---------- Before and after ---------- */
 .cs-compare {
   display: grid;
@@ -434,8 +437,6 @@
   gap: 24px;
   margin: 16px 0 28px;
 }
-
-.cs-compare.phones { grid-template-columns: repeat(2, minmax(0, 260px)); }
 
 .cs-compare img,
 .cs-breaks img,
@@ -475,7 +476,6 @@
 
 @media (max-width: 767.98px) {
   .cs-compare { grid-template-columns: 1fr; }
-  .cs-compare.phones { grid-template-columns: 1fr 1fr; gap: 14px; }
   .cs-breaks { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px 14px; }
   .cs-breaks .wire:first-child { grid-column: 1 / -1; }
   .cs-style { grid-template-columns: 1fr 1fr; }
